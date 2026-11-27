@@ -1,15 +1,15 @@
-import oudRosesImg from '../assets/products/oud_roses.jpg';
-import marjImg from '../assets/products/marj.jpg';
-import cdnimImg from '../assets/products/club_de_nuit_intense_man.jpg';
-import royalMirageImg from '../assets/products/royal_mirage.jpg';
-import armaniCodeImg from '../assets/products/armani_code_absolu.jpg';
-import oneMillionImg from '../assets/products/one_million.jpg';
-import gucciFloraImg from '../assets/products/gucci_flora.jpg';
-import lattafaKhamrahImg from '../assets/products/lattafa_khamrah.jpg';
-import alMajedOudNoirImg from '../assets/products/al_majed_oud_noir.jpg';
-import swyAbsolutelyImg from '../assets/products/stronger_with_you_absolutely.jpg';
-import gissahAkoyaImg from '../assets/products/gissah_akoya.jpg';
-import bleuDeChanelImg from '../assets/products/bleu_de_chanel.jpg';
+import oudRosesImg from '../assets/products/oud_roses.webp';
+import marjImg from '../assets/products/marj.webp';
+import cdnimImg from '../assets/products/club_de_nuit_intense_man.webp';
+import royalMirageImg from '../assets/products/royal_mirage.webp';
+import armaniCodeImg from '../assets/products/armani_code_absolu.webp';
+import oneMillionImg from '../assets/products/one_million.webp';
+import gucciFloraImg from '../assets/products/gucci_flora.webp';
+import lattafaKhamrahImg from '../assets/products/lattafa_khamrah.webp';
+import alMajedOudNoirImg from '../assets/products/al_majed_oud_noir.webp';
+import swyAbsolutelyImg from '../assets/products/stronger_with_you_absolutely.webp';
+import gissahAkoyaImg from '../assets/products/gissah_akoya.webp';
+import bleuDeChanelImg from '../assets/products/bleu_de_chanel.webp';
 
 export const CATEGORIES = {
   ALL: 'all',
