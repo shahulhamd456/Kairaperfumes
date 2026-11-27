@@ -22,11 +22,11 @@ export default function ProductsPage({
 
   const categories = [
     { label: 'All Fragrances', value: 'all', count: allProducts.length },
-    { label: 'Incense & Oud', value: CATEGORIES.INCENSE, count: allProducts.filter((p) => p.category === CATEGORIES.INCENSE).length },
-    { label: 'Fresh & Aquatic', value: CATEGORIES.AQUATIC, count: allProducts.filter((p) => p.category === CATEGORIES.AQUATIC).length },
-    { label: 'Woody & Cedar', value: CATEGORIES.WOODY, count: allProducts.filter((p) => p.category === CATEGORIES.WOODY).length },
-    { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: allProducts.filter((p) => p.category === CATEGORIES.ORIENTAL).length },
     { label: 'Floral & Rose', value: CATEGORIES.FLORAL, count: allProducts.filter((p) => p.category === CATEGORIES.FLORAL).length },
+    { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: allProducts.filter((p) => p.category === CATEGORIES.ORIENTAL).length },
+    { label: 'Woody & Leather', value: CATEGORIES.WOODY, count: allProducts.filter((p) => p.category === CATEGORIES.WOODY).length },
+    { label: 'Sweet & Gourmand', value: CATEGORIES.GOURMAND, count: allProducts.filter((p) => p.category === CATEGORIES.GOURMAND).length },
+    { label: 'Fresh & Aromatic', value: CATEGORIES.FRESH, count: allProducts.filter((p) => p.category === CATEGORIES.FRESH).length },
   ];
 
   const filteredProducts =

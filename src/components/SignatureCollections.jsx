@@ -14,7 +14,7 @@ export default function SignatureCollections({ onSelectCategory, onProductSelect
       linkText: 'SHOP NOW',
       image: cardHerImg,
       alt: 'KAIRA For Her - Feminine. Elegant. Timeless.',
-      targetFragrance: 'Inspired by Oud Roses',
+      targetFragrance: 'Oud Roses',
     },
     {
       id: 'for-him',
@@ -23,7 +23,7 @@ export default function SignatureCollections({ onSelectCategory, onProductSelect
       linkText: 'SHOP NOW',
       image: cardHimImg,
       alt: 'KAIRA For Him - Bold. Confident. Unforgettable.',
-      targetFragrance: 'Hawas Ice',
+      targetFragrance: 'Armaf - Club De Nuit Intense Man',
     },
     {
       id: 'unisex',
@@ -32,7 +32,7 @@ export default function SignatureCollections({ onSelectCategory, onProductSelect
       linkText: 'SHOP NOW',
       image: cardUnisexImg,
       alt: 'KAIRA Unisex - Balanced. Refined. Distinctive.',
-      targetFragrance: 'Marj',
+      targetFragrance: 'Ahmed Al Maghribi - Marj',
     },
     {
       id: 'discovery-sets',
@@ -41,7 +41,7 @@ export default function SignatureCollections({ onSelectCategory, onProductSelect
       linkText: 'SHOP NOW',
       image: cardDiscoveryImg,
       alt: 'KAIRA Discovery Sets - Explore. Experience. Find your scent.',
-      targetFragrance: 'Club De Nuit Intense Man',
+      targetFragrance: 'Lattafa Khamrah',
     },
   ];
 

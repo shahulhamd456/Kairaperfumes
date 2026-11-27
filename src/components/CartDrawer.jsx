@@ -42,7 +42,7 @@ ${itemsList}
 ━━━━━━━━━━━━━━━━━━━━━
 📦 *Total Bottles:* ${totalBottles}
 💰 *Subtotal Amount:* ₹${subtotal.toLocaleString('en-IN')}
-🚚 *Delivery:* Free Express Tracked Delivery
+🚚 *Delivery:* Express Tracked Delivery Across India
 ━━━━━━━━━━━━━━━━━━━━━
 Please confirm my order and share payment instructions. Thank you!`;
 
@@ -258,7 +258,7 @@ Please confirm my order and share payment instructions. Thank you!`;
                   </span>
                 </div>
                 <p className="text-muted mb-3" style={{ fontSize: '11px' }}>
-                  Includes taxes • Free tracked express shipping across India
+                  Includes taxes • Express tracked shipping across India
                 </p>
                 <button
                   type="button"

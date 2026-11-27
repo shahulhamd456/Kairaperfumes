@@ -5,66 +5,18 @@ const DOMAIN = 'https://kairaperfumes.com';
 const TODAY = new Date().toISOString().split('T')[0];
 
 const products = [
-  {
-    title: 'Bakhoor Oud Royal',
-    path: '#bakhoor-oud-royal',
-    category: 'Incense & Oud',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/Kaira%20Bakhoor%20Oud%20Jar%20with%20Incense%20Props.png',
-    caption: 'KAIRA Bakhoor Oud Royal 100% Pure Perfume Oil & Royal Incense'
-  },
-  {
-    title: 'Wave Aqua Glaciale',
-    path: '#wave-aqua-glaciale',
-    category: 'Aquatic & Fresh',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/KAIRA%20Wave%20Blue%20Perfume%20Bottle.png',
-    caption: 'KAIRA Wave Aqua Glaciale 35% Pure Perfume Oil'
-  },
-  {
-    title: 'Oud Zaffrow Imperial',
-    path: '#oud-zaffrow-imperial',
-    category: 'Warm & Oriental',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/Kaira%20Oud%20Zaffrow%20Luxury%20Perfume.png',
-    caption: 'KAIRA Oud Zaffrow Imperial 35% Pure Perfume Oil'
-  },
-  {
-    title: 'Imperial Amber Noir',
-    path: '#imperial-amber-noir',
-    category: 'Woody & Cedar',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/Luxury%20Amber%20Kaira%20Perfume%20Bottle.png',
-    caption: 'KAIRA Imperial Amber Noir 35% Pure Perfume Oil'
-  },
-  {
-    title: 'Velvet Oud & Roses',
-    path: '#velvet-oud-roses',
-    category: 'Floral & Rose',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/KAIRA%20Imperial%20Mist%20Perfume%20Bottle.png',
-    caption: 'KAIRA Velvet Oud & Roses 35% Pure Perfume Oil'
-  },
-  {
-    title: 'Discovery Flacon Coffret',
-    path: '#discovery-flacon-coffret',
-    category: 'Discovery Sets',
-    price: '599',
-    changefreq: 'weekly',
-    priority: '0.9',
-    image: 'https://kairaperfumes.com/assets/flacon_discovery_set.png',
-    caption: 'KAIRA Haute Parfumerie Discovery Flacon Coffret Set'
-  }
+  { title: 'Oud Roses', path: '#oud-roses', category: 'Floral & Rose', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/oud_roses.jpg', caption: 'KAIRA Oud Roses 35% Pure Perfume Oil' },
+  { title: 'Ahmed Al Maghribi - Marj', path: '#marj', category: 'Warm & Oriental', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/marj.jpg', caption: 'KAIRA Ahmed Al Maghribi Marj 35% Pure Perfume Oil' },
+  { title: 'Armaf - Club De Nuit Intense Man', path: '#club-de-nuit-intense-man', category: 'Woody & Leather', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/club_de_nuit_intense_man.jpg', caption: 'KAIRA Club De Nuit Intense Man 35% Pure Perfume Oil' },
+  { title: 'Royal Mirage', path: '#royal-mirage', category: 'Floral & Rose', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/royal_mirage.jpg', caption: 'KAIRA Royal Mirage 35% Pure Perfume Oil' },
+  { title: 'Armani Code Absolu', path: '#armani-code-absolu', category: 'Warm & Oriental', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/armani_code_absolu.jpg', caption: 'KAIRA Armani Code Absolu 35% Pure Perfume Oil' },
+  { title: 'One Million', path: '#one-million', category: 'Warm & Oriental', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/one_million.jpg', caption: 'KAIRA One Million 35% Pure Perfume Oil' },
+  { title: 'Gucci Flora', path: '#gucci-flora', category: 'Floral & Rose', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/gucci_flora.jpg', caption: 'KAIRA Gucci Flora 35% Pure Perfume Oil' },
+  { title: 'Lattafa Khamrah', path: '#lattafa-khamrah', category: 'Sweet & Gourmand', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/lattafa_khamrah.jpg', caption: 'KAIRA Lattafa Khamrah 35% Pure Perfume Oil' },
+  { title: 'Al Majed Oud Noir', path: '#al-majed-oud-noir', category: 'Woody & Leather', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/al_majed_oud_noir.jpg', caption: 'KAIRA Al Majed Oud Noir 35% Pure Perfume Oil' },
+  { title: 'Armani Stronger With You Absolutely', path: '#stronger-with-you-absolutely', category: 'Sweet & Gourmand', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/stronger_with_you_absolutely.jpg', caption: 'KAIRA Stronger With You Absolutely 35% Pure Perfume Oil' },
+  { title: 'Gissah Akoya', path: '#gissah-akoya', category: 'Sweet & Gourmand', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/gissah_akoya.jpg', caption: 'KAIRA Gissah Akoya 35% Pure Perfume Oil' },
+  { title: 'Bleu de Chanel', path: '#bleu-de-chanel', category: 'Fresh & Aromatic', price: '599', changefreq: 'weekly', priority: '0.9', image: 'https://kairaperfumes.com/assets/bleu_de_chanel.jpg', caption: 'KAIRA Bleu de Chanel 35% Pure Perfume Oil' }
 ];
 
 const staticRoutes = [

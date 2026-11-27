@@ -9,7 +9,7 @@ export default function Testimonials() {
       role: 'Scent Collector',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200&h=200',
       stars: 5,
-      quote: 'KAIRA Oud Zaffrow is an absolute masterpiece. The transition from rich agarwood to precious Persian saffron has earned me countless compliments.'
+      quote: 'KAIRA Ahmed Al Maghribi - Marj is an absolute masterpiece. The transition from golden honey and saffron to rich agarwood has earned me countless compliments.'
     },
     {
       id: 2,
@@ -17,7 +17,7 @@ export default function Testimonials() {
       role: 'Fragrance Reviewer',
       avatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=200&h=200',
       stars: 5,
-      quote: 'KAIRA Imperial Mist Bloom is incredibly fresh. Unlike other cloying rose scents, this captures the velvet blossom of petals in the morning dew.'
+      quote: 'KAIRA Oud Roses is incredibly lush and long-lasting. At 35% pure oil, the velvet Damask rose and sandalwood stay radiant all day.'
     },
     {
       id: 3,
@@ -25,7 +25,7 @@ export default function Testimonials() {
       role: 'Fashion Designer',
       avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200',
       stars: 4,
-      quote: 'KAIRA Bakhoor Oud is my signature scent now. The incense and rich leather blends reflect pure masculine luxury. Highly recommend.'
+      quote: 'KAIRA Club De Nuit Intense Man is my signature scent now. The crisp lemon, smoky birch, and ambergris reflect pure masculine luxury.'
     }
   ];
 

@@ -53,9 +53,9 @@ export default function Header({
       <div className="kaira-ref-top-bar">
         <Container fluid className="px-lg-5 px-3">
           <div className="d-flex justify-content-center align-items-center gap-3 text-center">
-            <span className="d-none d-md-inline">✦ FREE SHIPPING ON ORDERS OVER ₹999</span>
+            <span className="d-none d-md-inline">✦ 35% PURE OIL • 14+ HOURS LONGEVITY</span>
             <span className="bar-pipe d-none d-md-inline">|</span>
-            <span className="d-none d-md-inline">FREE SAMPLES WITH EVERY ORDER</span>
+            <span className="d-none d-md-inline">COMPLIMENTARY SAMPLES WITH EVERY ORDER</span>
             <span className="bar-pipe d-none d-md-inline">|</span>
             <a
               href="https://maps.app.goo.gl/dEzjoPiXYKn1rqmd8"
@@ -66,7 +66,7 @@ export default function Header({
             >
               VISIT OUR STORE 📍
             </a>
-            <span className="d-md-none kaira-top-ticker-mobile">✦ FREE SHIPPING &amp; SAMPLES ON ALL ORDERS ✦</span>
+            <span className="d-md-none kaira-top-ticker-mobile">✦ 35% PURE OIL • 14+ HOURS LONGEVITY ✦</span>
           </div>
         </Container>
       </div>
