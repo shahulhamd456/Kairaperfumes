@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function Header({
   cartItemsCount = 0,
@@ -83,7 +84,7 @@ export default function Header({
                 className="nav-item-link"
                 onClick={handleShopClick}
               >
-                SHOP <span className="material-symbols-outlined dropdown-arrow">expand_more</span>
+                SHOP <Icon name="expand_more" size={14} className="dropdown-arrow" />
               </a>
               <a
                 href="#explore-collections"
@@ -109,9 +110,7 @@ export default function Header({
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
-                <span className="material-symbols-outlined">
-                  {mobileMenuOpen ? 'close' : 'menu'}
-                </span>
+                <Icon name={mobileMenuOpen ? 'close' : 'menu'} size={22} />
               </button>
             </div>
 
@@ -174,9 +173,7 @@ export default function Header({
                     onClick={() => setSearchOpen(!searchOpen)}
                     aria-label="Search"
                   >
-                    <span className="material-symbols-outlined">
-                      {searchOpen ? 'close' : 'search'}
-                    </span>
+                    <Icon name={searchOpen ? 'close' : 'search'} size={20} />
                   </button>
 
                   {/* Search Dropdown */}

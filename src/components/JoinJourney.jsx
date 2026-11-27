@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container } from 'react-bootstrap';
 import highResPetals from '../assets/scent_floral.jpg';
+import Icon from './Icon';
 
 export default function JoinJourney() {
   const [email, setEmail] = useState('');
@@ -38,9 +39,7 @@ export default function JoinJourney() {
             <form onSubmit={handleSubmit} className="velora-join-form">
               {subscribed ? (
                 <div className="velora-join-success">
-                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
-                    check_circle
-                  </span>
+                  <Icon name="check_circle" size={18} />
                   <span>Thank you for joining our fragrance circle.</span>
                 </div>
               ) : (
@@ -55,9 +54,7 @@ export default function JoinJourney() {
                   />
                   <button type="submit" className="velora-join-btn">
                     <span>SUBSCRIBE</span>
-                    <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                      arrow_forward
-                    </span>
+                    <Icon name="arrow_forward" size={15} />
                   </button>
                 </>
               )}

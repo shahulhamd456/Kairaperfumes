@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Container } from 'react-bootstrap';
 import ProductCard from './ProductCard';
+import Icon from './Icon';
 
 export default function ProductDetail({
   product,
@@ -47,9 +48,7 @@ export default function ProductDetail({
             onBack();
           }}
         >
-          <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
-            arrow_back
-          </span>
+          <Icon name="arrow_back" size={18} />
           Return to Collection
         </a>
       </nav>
@@ -60,9 +59,7 @@ export default function ProductDetail({
           <div className="detail-gallery-main luxury-detail-stage">
             <img src={product.image} alt={product.title} className="detail-hero-img" />
             <div className="detail-image-badge-pill">
-              <span className="material-symbols-outlined" style={{ fontSize: '15px', color: '#c59a3f' }}>
-                verified
-              </span>
+              <Icon name="verified" size={15} style={{ color: '#c59a3f' }} />
               <span>{product.oilConcentration || '35% Oil Extrait'}</span>
             </div>
           </div>
@@ -70,21 +67,21 @@ export default function ProductDetail({
           {/* Key Accords Feature Row */}
           <div className="detail-accords-strip mt-2 mt-md-4">
             <div className="accord-chip">
-              <span className="material-symbols-outlined">timer</span>
+              <Icon name="timer" size={20} />
               <div>
                 <strong>14+ Hours</strong>
                 <small>Long Longevity</small>
               </div>
             </div>
             <div className="accord-chip">
-              <span className="material-symbols-outlined">water_drop</span>
+              <Icon name="water_drop" size={20} />
               <div>
                 <strong>35% Pure Oil</strong>
                 <small>Fine French Oils</small>
               </div>
             </div>
             <div className="accord-chip">
-              <span className="material-symbols-outlined">air</span>
+              <Icon name="air" size={20} />
               <div>
                 <strong>Enveloping</strong>
                 <small>Rich Scent Trail</small>
@@ -109,15 +106,9 @@ export default function ProductDetail({
 
             {/* Review stars */}
             <div className="d-flex align-items-center gap-2 mb-3">
-              <div style={{ color: '#c59a3f', display: 'flex' }}>
+              <div style={{ color: '#c59a3f', display: 'flex', gap: '2px' }}>
                 {[...Array(5)].map((_, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined"
-                    style={{ fontSize: '18px', fontVariationSettings: "'FILL' 1" }}
-                  >
-                    star
-                  </span>
+                  <Icon key={i} name="star" size={18} filled />
                 ))}
               </div>
               <span className="detail-rating-text">
@@ -233,9 +224,7 @@ export default function ProductDetail({
             {/* ── Olfactory Notes Architecture (Pyramid) ── */}
             <div className="olfactory-pyramid-card mb-4">
               <div className="pyramid-header">
-                <span className="material-symbols-outlined" style={{ color: '#c59a3f' }}>
-                  nature
-                </span>
+                <Icon name="nature" size={20} style={{ color: '#c59a3f' }} />
                 <h4 className="pyramid-title">Fragrance Notes Breakdown</h4>
               </div>
 
@@ -320,9 +309,7 @@ export default function ProductDetail({
                     onClick={() => togglePanel(panel.id)}
                   >
                     <span>{panel.title}</span>
-                    <span className="material-symbols-outlined">
-                      {activePanel === panel.id ? 'remove' : 'add'}
-                    </span>
+                    <Icon name={activePanel === panel.id ? 'remove' : 'add'} size={18} />
                   </button>
                   <div
                     style={{

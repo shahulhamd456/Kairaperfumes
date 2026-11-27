@@ -2,6 +2,7 @@ import React from 'react';
 import { Container } from 'react-bootstrap';
 import highResFloral from '../assets/scent_floral.jpg';
 import highResAmber from '../assets/scent_amber.jpg';
+import Icon from './Icon';
 
 export default function ScentFamilies({ onSelectCategory }) {
   const families = [
@@ -47,9 +48,7 @@ export default function ScentFamilies({ onSelectCategory }) {
             </span>
             <a href="#modern-classics" className="velora-explore-link">
               <span>EXPLORE ALL</span>
-              <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                arrow_forward
-              </span>
+              <Icon name="arrow_forward" size={15} />
             </a>
           </div>
         </div>

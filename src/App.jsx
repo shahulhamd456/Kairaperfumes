@@ -15,6 +15,7 @@ import ProductsPage from './components/ProductsPage';
 import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import Footer from './components/Footer';
+import Icon from './components/Icon';
 import { allProducts } from './data/products';
 
 function App() {
@@ -174,9 +175,7 @@ function App() {
       {/* Luxury Toast Notification */}
       {toastMessage && (
         <div className="velora-toast-msg">
-          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#c59a3f' }}>
-            favorite
-          </span>
+          <Icon name="favorite" size={18} style={{ color: '#c59a3f' }} />
           {toastMessage}
         </div>
       )}

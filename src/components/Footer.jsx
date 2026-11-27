@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -45,7 +46,7 @@ export default function Footer() {
                 <form onSubmit={handleSubscribe} className="kaira-footer-subscribe-form mt-4">
                   {subscribed ? (
                     <div className="kaira-subscribe-success">
-                      <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>check_circle</span>
+                      <Icon name="check_circle" size={16} />
                       <span>Welcome to KAIRA.</span>
                     </div>
                   ) : (

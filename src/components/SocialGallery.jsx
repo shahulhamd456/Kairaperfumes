@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function SocialGallery() {
   const images = [
@@ -23,7 +24,7 @@ export default function SocialGallery() {
               <div className="social-gallery-item">
                 <img src={img.url} alt="KAIRA Fragrance Lifestyle" className="social-gallery-img" />
                 <div className="social-gallery-overlay">
-                  <span className="material-symbols-outlined text-white">favorite</span>
+                  <Icon name="favorite" size={20} className="text-white" />
                 </div>
               </div>
             </Col>

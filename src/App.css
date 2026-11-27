@@ -2114,9 +2114,9 @@ a.hover-text-primary:hover {
   }
 }
 
-.accord-chip .material-symbols-outlined {
+.accord-chip .kaira-svg-icon {
   color: #84523d;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .accord-chip strong {
@@ -6680,7 +6680,7 @@ a.hover-text-primary:hover {
     border-radius: 4px !important;
   }
 
-  .accord-chip .material-symbols-outlined {
+  .accord-chip .kaira-svg-icon {
     font-size: 13px !important;
   }
 

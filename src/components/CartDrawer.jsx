@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Icon from './Icon';
 
 export default function CartDrawer({
   isOpen,
@@ -112,7 +113,7 @@ Please confirm my order and share payment instructions. Thank you!`;
                 style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.1em' }}
               >
                 <span>Re-send WhatsApp Order</span>
-                <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>open_in_new</span>
+                <Icon name="open_in_new" size={16} />
               </a>
 
               <button
@@ -145,9 +146,7 @@ Please confirm my order and share payment instructions. Thank you!`;
                 className="border-0 bg-transparent p-0 d-flex align-items-center"
                 onClick={onClose}
               >
-                <span className="material-symbols-outlined text-dark" style={{ fontSize: '20px' }}>
-                  close
-                </span>
+                <Icon name="close" size={20} className="text-dark" />
               </button>
             </div>
 
@@ -235,9 +234,7 @@ Please confirm my order and share payment instructions. Thank you!`;
                       onClick={() => onRemoveFromCart(item.id, item.selectedVolume)}
                       aria-label="Remove item"
                     >
-                      <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
-                        delete
-                      </span>
+                      <Icon name="delete" size={18} />
                     </button>
                   </div>
                 ))

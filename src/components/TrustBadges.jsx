@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function TrustBadges() {
   const badges = [
@@ -38,7 +39,7 @@ export default function TrustBadges() {
             <Col key={idx} xs={6} md={4} lg={2} className="px-2">
               <div className="trust-badge-card d-flex flex-column align-items-center h-100">
                 <div className="trust-icon-box mb-2">
-                  <span className="material-symbols-outlined">{b.icon}</span>
+                  <Icon name={b.icon} size={20} />
                 </div>
                 <h5 className="trust-badge-title mb-1">{b.title}</h5>
                 <p className="trust-badge-desc mb-0">{b.desc}</p>

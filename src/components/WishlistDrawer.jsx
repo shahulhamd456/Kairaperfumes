@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from './Icon';
 
 export default function WishlistDrawer({
   isOpen,
@@ -27,21 +28,19 @@ export default function WishlistDrawer({
             onClick={onClose}
             aria-label="Close wishlist"
           >
-            <span className="material-symbols-outlined text-dark" style={{ fontSize: '20px' }}>
-              close
-            </span>
+            <Icon name="close" size={20} className="text-dark" />
           </button>
         </div>
 
         <div className="cart-drawer-body">
           {wishlistItems.length === 0 ? (
             <div className="d-flex flex-column align-items-center justify-content-center h-100 text-muted p-4 text-center">
-              <span
-                className="material-symbols-outlined mb-3"
-                style={{ fontSize: '40px', color: 'var(--primary-color)', opacity: 0.7 }}
-              >
-                favorite_border
-              </span>
+              <Icon
+                name="favorite_border"
+                size={40}
+                className="mb-3"
+                style={{ color: 'var(--primary-color)', opacity: 0.7 }}
+              />
               <h4 className="font-serif-luxury mb-2" style={{ fontSize: '18px', color: 'var(--on-surface)' }}>
                 Your Wishlist is Empty
               </h4>
@@ -112,9 +111,7 @@ export default function WishlistDrawer({
                         title="Remove from Wishlist"
                         style={{ display: 'flex', alignItems: 'center' }}
                       >
-                        <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
-                          delete_outline
-                        </span>
+                        <Icon name="delete_outline" size={18} />
                       </button>
                     </div>
                   </div>

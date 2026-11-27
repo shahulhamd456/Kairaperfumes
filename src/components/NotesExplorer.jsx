@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { allProducts } from '../data/products';
+import Icon from './Icon';
 
 export default function NotesExplorer({ onProductSelect, onAddToCart }) {
   const [selectedProductId, setSelectedProductId] = useState(allProducts[0].id);
@@ -110,9 +111,7 @@ export default function NotesExplorer({ onProductSelect, onAddToCart }) {
                   <div className="note-bubbles-container">
                     {activeProduct.topNotes.map((note, idx) => (
                       <span key={idx} className="note-bubble top-bubble">
-                        <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
-                          spa
-                        </span>
+                        <Icon name="spa" size={14} />
                         {note}
                       </span>
                     ))}
@@ -131,9 +130,7 @@ export default function NotesExplorer({ onProductSelect, onAddToCart }) {
                   <div className="note-bubbles-container">
                     {activeProduct.heartNotes.map((note, idx) => (
                       <span key={idx} className="note-bubble heart-bubble">
-                        <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
-                          local_florist
-                        </span>
+                        <Icon name="local_florist" size={14} />
                         {note}
                       </span>
                     ))}
@@ -152,9 +149,7 @@ export default function NotesExplorer({ onProductSelect, onAddToCart }) {
                   <div className="note-bubbles-container">
                     {activeProduct.baseNotes.map((note, idx) => (
                       <span key={idx} className="note-bubble base-bubble">
-                        <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
-                          forest
-                        </span>
+                        <Icon name="forest" size={14} />
                         {note}
                       </span>
                     ))}

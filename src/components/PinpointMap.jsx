@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function PinpointMap() {
   const directionsUrl = "https://maps.app.goo.gl/dEzjoPiXYKn1rqmd8";
@@ -19,7 +20,7 @@ export default function PinpointMap() {
           </div>
           <div className="mt-3 mt-md-0 d-flex align-items-center gap-3">
             <span className="kaira-coord-badge d-none d-sm-inline-flex">
-              <span className="material-symbols-outlined" style={{ fontSize: '13px' }}>my_location</span>
+              <Icon name="my_location" size={13} />
               10.9379° N, 76.0046° E
             </span>
             <a
@@ -29,9 +30,7 @@ export default function PinpointMap() {
               className="kaira-directions-top-btn"
             >
               <span>OPEN IN GOOGLE MAPS</span>
-              <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                north_east
-              </span>
+              <Icon name="north_east" size={15} />
             </a>
           </div>
         </div>
@@ -59,9 +58,7 @@ export default function PinpointMap() {
             </p>
 
             <div className="kaira-pinpoint-timing mb-3">
-              <span className="material-symbols-outlined" style={{ fontSize: '14px', color: '#8c8577' }}>
-                schedule
-              </span>
+              <Icon name="schedule" size={14} style={{ color: '#8c8577' }} />
               <span>Mon – Sun: 10:00 AM – 9:30 PM</span>
             </div>
 
@@ -73,9 +70,7 @@ export default function PinpointMap() {
                 rel="noopener noreferrer"
                 className="kaira-pinpoint-cta-btn w-100 justify-content-center"
               >
-                <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
-                  near_me
-                </span>
+                <Icon name="near_me" size={16} />
                 <span>GET DIRECTIONS</span>
               </a>
 

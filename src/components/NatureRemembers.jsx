@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { allProducts } from '../data/products';
+import Icon from './Icon';
 
 export default function NatureRemembers({ onProductSelect }) {
   const [activeFragranceId, setActiveFragranceId] = useState(allProducts[0].id);
@@ -66,9 +67,7 @@ export default function NatureRemembers({ onProductSelect }) {
                 onClick={() => onProductSelect && onProductSelect(activeProduct)}
               >
                 <span>EXPLORE {activeProduct.title.toUpperCase()}</span>
-                <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
-                  arrow_forward
-                </span>
+                <Icon name="arrow_forward" size={16} />
               </button>
             </Col>
 
@@ -201,9 +200,7 @@ export default function NatureRemembers({ onProductSelect }) {
                 onClick={() => onProductSelect && onProductSelect(activeProduct)}
               >
                 <span>EXPLORE {activeProduct.title}</span>
-                <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                  arrow_forward
-                </span>
+                <Icon name="arrow_forward" size={15} />
               </button>
             </div>
           </div>

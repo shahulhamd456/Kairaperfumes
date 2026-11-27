@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Icon from './Icon';
 
 export default function ProductCard({
   product,
@@ -64,7 +65,7 @@ export default function ProductCard({
               onProductSelect(product);
             }}
           >
-            <span className="material-symbols-outlined">visibility</span>
+            <Icon name="visibility" size={16} />
             <span>Quick View</span>
           </button>
         </div>

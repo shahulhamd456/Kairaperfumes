@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function VideoShowcase() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -41,7 +42,7 @@ export default function VideoShowcase() {
                 }}
               />
               <div className="video-play-btn-ring" style={{ zIndex: 2 }}>
-                <span className="material-symbols-outlined">play_arrow</span>
+                <Icon name="play_arrow" size={26} />
               </div>
             </div>
           )}

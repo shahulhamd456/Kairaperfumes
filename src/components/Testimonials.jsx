@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import Icon from './Icon';
 
 export default function Testimonials() {
   const reviews = [
@@ -48,10 +49,10 @@ export default function Testimonials() {
                 <div className="d-flex justify-content-center mb-3">
                   <div className="perfume-stars">
                     {Array.from({ length: item.stars }).map((_, i) => (
-                      <span key={i} className="material-symbols-outlined" style={{ fontVariationSettings: '"FILL" 1' }}>star</span>
+                      <Icon key={i} name="star" size={18} filled />
                     ))}
                     {Array.from({ length: 5 - item.stars }).map((_, i) => (
-                      <span key={i} className="material-symbols-outlined">star</span>
+                      <Icon key={i} name="star" size={18} />
                     ))}
                   </div>
                 </div>

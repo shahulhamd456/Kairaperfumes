@@ -3,6 +3,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import sprayRitualImg from '../assets/arabian_spray_ritual.jpg';
 import { allProducts, CATEGORIES } from '../data/products';
 import ProductCard from './ProductCard';
+import Icon from './Icon';
 
 export default function ProductCatalog({
   onProductSelect,
@@ -95,15 +96,15 @@ export default function ProductCatalog({
             {/* Feature Checkpoints */}
             <div className="campaign-perks-list mb-4">
               <div className="campaign-perk-item">
-                <span className="material-symbols-outlined perk-icon">verified</span>
+                <Icon name="verified" size={18} className="perk-icon" />
                 <span><strong>30 ML (₹349)</strong> — Portable travel luxury</span>
               </div>
               <div className="campaign-perk-item">
-                <span className="material-symbols-outlined perk-icon">verified</span>
+                <Icon name="verified" size={18} className="perk-icon" />
                 <span><strong>50 ML (₹599)</strong> — Generous signature flacon</span>
               </div>
               <div className="campaign-perk-item">
-                <span className="material-symbols-outlined perk-icon">verified</span>
+                <Icon name="verified" size={18} className="perk-icon" />
                 <span><strong>No Harsh Alcohol Sting</strong> — Smooth essential oil blend</span>
               </div>
             </div>
