@@ -41,9 +41,6 @@ export default function ProductCard({
           loading="lazy"
         />
 
-        {/* Ambient Gradient Scrim */}
-        <div className="luxury-card-scrim" />
-
         {/* Single Smart Badge */}
         <div className="luxury-badge-stack">
           {product.badge && product.badge !== '35% OIL EXTRAIT' ? (

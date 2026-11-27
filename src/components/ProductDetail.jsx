@@ -349,9 +349,9 @@ export default function ProductDetail({
             </span>
             <h2 className="perfume-section-title">Discover Other Masterpieces</h2>
           </div>
-          <Row className="g-2 g-md-4 justify-content-center">
+          <Row className="g-2 g-md-3">
             {otherProducts.slice(0, 4).map((item) => (
-              <Col xs={6} md={4} key={item.id}>
+              <Col xs={6} sm={6} md={3} key={item.id}>
                 <ProductCard
                   product={item}
                   onProductSelect={onProductSelect}
