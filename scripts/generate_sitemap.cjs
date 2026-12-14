@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE_URL = 'https://shahulhamd456.github.io/Kairaperfumes';
+const SITE_URL = 'https://www.kairaperfumes.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
 const routes = [

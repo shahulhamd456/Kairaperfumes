@@ -1,5 +1,5 @@
 # Robots.txt for KAIRA Perfumes (Haute Parfumerie)
-# https://shahulhamd456.github.io/Kairaperfumes/
+# https://www.kairaperfumes.in/
 
 User-agent: *
 Allow: /
@@ -8,4 +8,4 @@ Allow: /
 Disallow: /*?*search=*
 
 # Primary XML Sitemap for Google Search Console & Bing Webmaster
-Sitemap: https://shahulhamd456.github.io/Kairaperfumes/sitemap.xml
+Sitemap: https://www.kairaperfumes.in/sitemap.xml
