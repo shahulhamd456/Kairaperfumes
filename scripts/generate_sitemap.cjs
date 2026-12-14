@@ -4,13 +4,22 @@ const path = require('path');
 const SITE_URL = 'https://www.kairaperfumes.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 const routes = [
   {
     loc: `${SITE_URL}/`,
     changefreq: 'daily',
     priority: '1.0',
     image: `${SITE_URL}/og-image.jpg`,
-    caption: 'KAIRA Perfumes - 35% Pure Oil Luxury Perfumes & Haute Parfumerie Store in Puthanathani, Kerala',
+    caption: 'KAIRA Perfumes - 35% Pure Oil Luxury Perfumes and Haute Parfumerie Store in Puthanathani, Kerala',
   },
 ];
 
@@ -21,15 +30,16 @@ function buildSitemapXml() {
 `;
 
   for (const r of routes) {
+    const safeCaption = escapeXml(r.caption);
     xml += `  <url>
-    <loc>${r.loc}</loc>
+    <loc>${escapeXml(r.loc)}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
     <image:image>
-      <image:loc>${r.image}</image:loc>
-      <image:title>${r.caption}</image:title>
-      <image:caption>${r.caption}</image:caption>
+      <image:loc>${escapeXml(r.image)}</image:loc>
+      <image:title>${safeCaption}</image:title>
+      <image:caption>${safeCaption}</image:caption>
     </image:image>
   </url>
 `;

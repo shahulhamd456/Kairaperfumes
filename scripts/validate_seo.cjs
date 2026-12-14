@@ -25,7 +25,11 @@ function validate() {
   if (fs.existsSync(sitemapPath)) {
     const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
     const urlMatches = sitemapContent.match(/<loc>/g) || [];
-    console.log(`✓ sitemap.xml exists with ${urlMatches.length} URLs!`);
+    if (/&(?!amp;|lt;|gt;|quot;|apos;)/.test(sitemapContent)) {
+      console.error(`✗ sitemap.xml contains unescaped '&' character!`);
+      process.exit(1);
+    }
+    console.log(`✓ sitemap.xml exists with ${urlMatches.length} URLs and valid XML escaping!`);
   } else {
     console.error(`✗ sitemap.xml missing!`);
     process.exit(1);
