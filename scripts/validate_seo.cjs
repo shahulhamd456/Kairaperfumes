@@ -35,7 +35,7 @@ function validate() {
   const robotsPath = path.join(__dirname, '..', 'public', 'robots.txt');
   if (fs.existsSync(robotsPath)) {
     const robotsContent = fs.readFileSync(robotsPath, 'utf8');
-    if (robotsContent.includes('Sitemap: https://kairaperfumes.com/sitemap.xml')) {
+    if (robotsContent.includes('Sitemap: https://shahulhamd456.github.io/Kairaperfumes/sitemap.xml')) {
       console.log(`✓ robots.txt exists and points to sitemap.xml!`);
     } else {
       console.error(`✗ robots.txt missing Sitemap directive!`);
