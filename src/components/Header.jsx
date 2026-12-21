@@ -56,8 +56,6 @@ export default function Header({
           <div className="d-flex justify-content-center align-items-center gap-3 text-center">
             <span className="d-none d-md-inline">✦ 35% PURE OIL • 14+ HOURS LONGEVITY</span>
             <span className="bar-pipe d-none d-md-inline">|</span>
-            <span className="d-none d-md-inline">COMPLIMENTARY SAMPLES WITH EVERY ORDER</span>
-            <span className="bar-pipe d-none d-md-inline">|</span>
             <a
               href="https://maps.app.goo.gl/dEzjoPiXYKn1rqmd8"
               target="_blank"
