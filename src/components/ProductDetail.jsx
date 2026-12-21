@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Row, Col, Container } from 'react-bootstrap';
 import ProductCard from './ProductCard';
 import Icon from './Icon';
-import { SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
+import { getProductAvailableSizes, getProductSizeInfo } from '../data/products';
 
 export default function ProductDetail({
   product,
@@ -84,27 +84,29 @@ export default function ProductDetail({
             </div>
           </div>
 
-          {/* Clickable Bottle Gallery Switcher (Signature Bottle & 10 ML Bottle) */}
-          <div className="detail-gallery-thumbs justify-content-center mt-2">
-            <button
-              type="button"
-              className={`detail-gallery-thumb p-0 ${previewMode === 'standard' ? 'active' : ''}`}
-              onClick={() => setPreviewMode('standard')}
-              title="View 30 ML / 50 ML Signature Bottle"
-              aria-label="View signature bottle"
-            >
-              <img src={product.image} alt={`${product.title} 50ml bottle`} />
-            </button>
-            <button
-              type="button"
-              className={`detail-gallery-thumb p-0 ${previewMode === '10ml' ? 'active' : ''}`}
-              onClick={() => handleSizeSelect('10ml')}
-              title="View 10 ML Travel Spray Bottle (₹160)"
-              aria-label="View 10ml bottle"
-            >
-              <img src={bottle10mlSrc} alt={`${product.title} 10ml bottle`} />
-            </button>
-          </div>
+          {/* Clickable Bottle Gallery Switcher (for multi-size standard perfumes) */}
+          {!product.isSignatureExclusive && (
+            <div className="detail-gallery-thumbs justify-content-center mt-2">
+              <button
+                type="button"
+                className={`detail-gallery-thumb p-0 ${previewMode === 'standard' ? 'active' : ''}`}
+                onClick={() => setPreviewMode('standard')}
+                title="View 30 ML / 50 ML Signature Bottle"
+                aria-label="View signature bottle"
+              >
+                <img src={product.image} alt={`${product.title} 50ml bottle`} />
+              </button>
+              <button
+                type="button"
+                className={`detail-gallery-thumb p-0 ${previewMode === '10ml' ? 'active' : ''}`}
+                onClick={() => handleSizeSelect('10ml')}
+                title="View 10 ML Travel Spray Bottle (₹160)"
+                aria-label="View 10ml bottle"
+              >
+                <img src={bottle10mlSrc} alt={`${product.title} 10ml bottle`} />
+              </button>
+            </div>
+          )}
 
           {/* Key Accords Feature Row */}
           <div className="detail-accords-strip mt-2 mt-md-4">
@@ -181,16 +183,16 @@ export default function ProductDetail({
               )}
             </div>
 
-            {/* Size Selector with clear 10ml / 30ml / 50ml buttons */}
+            {/* Size Selector */}
             <div className="detail-size-section mb-3 mb-md-4">
               <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-2">
                 <span className="label-caps" style={{ color: 'var(--on-surface-variant)' }}>
-                  Select Bottle Size
+                  {product.isSignatureExclusive ? 'Signature Edition' : 'Select Bottle Size'}
                 </span>
                 <span className="detail-size-guide-hint">{currentSizeHint}</span>
               </div>
               <div className="d-flex gap-2 gap-sm-3">
-                {SIZE_OPTIONS.map((sz) => {
+                {getProductAvailableSizes(product).map((sz) => {
                   const info = getProductSizeInfo(product, sz);
                   return (
                     <button
@@ -204,7 +206,12 @@ export default function ProductDetail({
                         <span className="size-cost">{info.price}</span>
                         <span className="size-mrp">MRP {info.originalPrice}</span>
                       </div>
-                      {sz === '50ml' && <span className="size-badge-value">Most Popular</span>}
+                      {!product.isSignatureExclusive && sz === '50ml' && (
+                        <span className="size-badge-value">Most Popular</span>
+                      )}
+                      {product.isSignatureExclusive && (
+                        <span className="size-badge-value">Signature Exclusive</span>
+                      )}
                     </button>
                   );
                 })}

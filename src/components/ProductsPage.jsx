@@ -1,54 +1,34 @@
 import React, { useState } from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
-import { allProducts, CATEGORIES, SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
+import { Container } from 'react-bootstrap';
+import { allProducts, CATEGORIES } from '../data/products';
+import KairaGridCard from './KairaGridCard';
 
 export default function ProductsPage({
   onProductSelect,
   onAddToCart,
-  onAddToWishlist,
-  wishlist = [],
   onBackToHome,
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [addedId, setAddedId] = useState(null);
-  const [selectedSizes, setSelectedSizes] = useState({
-    1: '50ml',
-    2: '50ml',
-    3: '50ml',
-    4: '50ml',
-    5: '50ml',
-    6: '50ml',
-  });
+
+  const countByCat = (cat) =>
+    allProducts.filter((p) => p.category === cat || p.secondaryCategory === cat).length;
 
   const categories = [
     { label: 'All Fragrances', value: 'all', count: allProducts.length },
-    { label: 'Floral & Rose', value: CATEGORIES.FLORAL, count: allProducts.filter((p) => p.category === CATEGORIES.FLORAL).length },
-    { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: allProducts.filter((p) => p.category === CATEGORIES.ORIENTAL).length },
-    { label: 'Woody & Leather', value: CATEGORIES.WOODY, count: allProducts.filter((p) => p.category === CATEGORIES.WOODY).length },
-    { label: 'Sweet & Gourmand', value: CATEGORIES.GOURMAND, count: allProducts.filter((p) => p.category === CATEGORIES.GOURMAND).length },
-    { label: 'Fresh & Aromatic', value: CATEGORIES.FRESH, count: allProducts.filter((p) => p.category === CATEGORIES.FRESH).length },
+    { label: 'Signature Exclusives', value: CATEGORIES.SIGNATURE, count: countByCat(CATEGORIES.SIGNATURE) },
+    { label: 'Floral & Rose', value: CATEGORIES.FLORAL, count: countByCat(CATEGORIES.FLORAL) },
+    { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: countByCat(CATEGORIES.ORIENTAL) },
+    { label: 'Woody & Leather', value: CATEGORIES.WOODY, count: countByCat(CATEGORIES.WOODY) },
+    { label: 'Sweet & Gourmand', value: CATEGORIES.GOURMAND, count: countByCat(CATEGORIES.GOURMAND) },
+    { label: 'Fresh & Aromatic', value: CATEGORIES.FRESH, count: countByCat(CATEGORIES.FRESH) },
   ];
 
   const filteredProducts =
     activeCategory === 'all'
       ? allProducts
-      : allProducts.filter((p) => p.category === activeCategory);
-
-  const handleSizeChange = (e, productId, size) => {
-    e.stopPropagation();
-    setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
-  };
-
-  const handleQuickAdd = (e, product) => {
-    e.stopPropagation();
-    const size = selectedSizes[product.id] || '50ml';
-    const { price } = getProductSizeInfo(product, size);
-    onAddToCart(product, 1, size, price);
-    setAddedId(product.id);
-    setTimeout(() => {
-      setAddedId((curr) => (curr === product.id ? null : curr));
-    }, 1500);
-  };
+      : allProducts.filter(
+          (p) => p.category === activeCategory || p.secondaryCategory === activeCategory
+        );
 
   return (
     <div className="kaira-products-page py-4 py-lg-5">
@@ -88,8 +68,8 @@ export default function ProductsPage({
         <div className="kaira-products-page-header text-center mb-5">
           <span className="kaira-editorial-label">✦ HAUTE PARFUMERIE COLLECTION ✦</span>
           <h1 className="kaira-editorial-heading mb-2">All Fragrances</h1>
-          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '640px' }}>
-            Formulated with 35% pure concentrated perfume oils for 14+ hour longevity. Available in 10 ML travel sprays (₹160), 30 ML bottles (₹349), and 50 ML full-size bottles (₹599).
+          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '680px' }}>
+            Explore our KAIRA Signature Exclusives (Lavender Oud, Aura, Classic Oud, Wave) alongside our 35% pure oil collection available in 10 ML (₹160), 30 ML (₹349), and 50 ML (₹599).
           </p>
           <div className="kaira-signature-divider mt-2 mb-4">
             <span className="divider-line" />
@@ -128,146 +108,44 @@ export default function ProductsPage({
           {activeCategory !== 'all' && (
             <button
               type="button"
-              className="kaira-clear-filter-btn"
+              className="btn btn-link p-0 text-decoration-none kaira-reset-filter-link"
               onClick={() => setActiveCategory('all')}
             >
-              Clear Filter ✕
+              Show All Products
             </button>
           )}
         </div>
 
-        {/* Full Grid Displaying All Products */}
+        {/* Responsive Product Grid */}
         <div className="kaira-human-grid mb-5">
-          {filteredProducts.map((product) => {
-            const currentSize = selectedSizes[product.id] || '50ml';
-            const { price: currentPrice, originalPrice, image: activeImage } = getProductSizeInfo(
-              product,
-              currentSize
-            );
-            const isWishlisted = wishlist.some((w) => w.id === product.id);
-
-            return (
-              <div
-                key={product.id}
-                className="kaira-human-card"
-                onClick={() => onProductSelect(product)}
-              >
-                {/* Visual Stage */}
-                <div className="kaira-human-stage">
-                  <span className="kaira-subtle-badge">35% PURE OIL</span>
-
-                  <div className="flacon-holder">
-                    <img
-                      src={activeImage}
-                      alt={`${product.title} ${currentSize}`}
-                      className="flacon-img"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Slide-Up Quick View on Hover */}
-                  <div className="hover-action-wrap">
-                    <button
-                      type="button"
-                      className="hover-quick-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onProductSelect(product);
-                      }}
-                      aria-label="Quick View"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '5px' }}>
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
-                      QUICK VIEW
-                    </button>
-                  </div>
-                </div>
-
-                {/* Editorial Body */}
-                <div className="kaira-human-body">
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span className="brand-tag">KAIRA PERFUMES</span>
-                    <span className="category-tag">{product.category}</span>
-                  </div>
-
-                  <h3 className="product-title">{product.title}</h3>
-                  <p className="product-notes">{product.notes}</p>
-
-                  {/* Price Row */}
-                  <div className="kaira-card-pricing-row">
-                    <span className="final-price">{currentPrice}</span>
-                    {originalPrice && <span className="old-price">{originalPrice}</span>}
-                    {product.discount && <span className="discount-tag">{product.discount}</span>}
-                  </div>
-
-                  {/* Size Toggle Pills (10ml / 30ml / 50ml) */}
-                  <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
-                    {SIZE_OPTIONS.map((sz) => (
-                      <button
-                        key={sz}
-                        type="button"
-                        className={`kaira-size-pill ${currentSize === sz ? 'active' : ''}`}
-                        onClick={(e) => handleSizeChange(e, product.id, sz)}
-                      >
-                        {getProductSizeInfo(product, sz).label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Add to Cart Button */}
-                  <button
-                    type="button"
-                    className={`add-bag-btn ${addedId === product.id ? 'added' : ''}`}
-                    onClick={(e) => handleQuickAdd(e, product)}
-                  >
-                    {addedId === product.id ? (
-                      <>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>ADDED TO CART</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          style={{ flexShrink: 0 }}
-                        >
-                          <circle cx="9" cy="21" r="1"></circle>
-                          <circle cx="20" cy="21" r="1"></circle>
-                          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span>ADD TO CART</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+          {filteredProducts.map((product) => (
+            <KairaGridCard
+              key={product.id}
+              product={product}
+              onProductSelect={onProductSelect}
+              onAddToCart={onAddToCart}
+              showQuickViewIcon
+              brandLabel="KAIRA PERFUMES"
+              showDiscount
+            />
+          ))}
         </div>
 
-        {/* Bottom Navigation CTA */}
+        {/* Bottom Back Link */}
         <div className="text-center pt-3 pb-4">
           <button
             type="button"
-            className="kaira-ref-cta-btn"
+            className="kaira-editorial-link border-0 bg-transparent"
             onClick={onBackToHome}
           >
-            ← Return to Homepage
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}>
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Return to Home Showcase</span>
           </button>
         </div>
       </Container>
     </div>
   );
 }
-

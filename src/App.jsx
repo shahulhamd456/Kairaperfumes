@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import SignatureCollections from './components/SignatureCollections';
 import ScentFamilies from './components/ScentFamilies';
 import ModernClassics from './components/ModernClassics';
+import SignatureExclusives from './components/SignatureExclusives';
 import NatureRemembers from './components/NatureRemembers';
 import StoriesInScent from './components/StoriesInScent';
 import FounderStory from './components/FounderStory';
@@ -193,12 +194,17 @@ function App() {
             {/* 3. Scent Families */}
             <ScentFamilies onSelectCategory={handleBackToCatalog} />
 
-            {/* 4. Single-Row Bestselling Perfumes (Teaser with See All link) */}
+            {/* 4. KAIRA Signature Exclusives (Distinct Designer Flacons) */}
+            <SignatureExclusives
+              onProductSelect={handleProductSelect}
+              onAddToCart={handleAddToCart}
+              onSeeAll={handleNavigateToProducts}
+            />
+
+            {/* 5. Single-Row Bestselling Perfumes (Teaser with See All link) */}
             <ModernClassics
               onProductSelect={handleProductSelect}
               onAddToCart={handleAddToCart}
-              onAddToWishlist={handleAddToWishlist}
-              wishlist={wishlist}
               onSeeAll={handleNavigateToProducts}
             />
 

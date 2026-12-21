@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
-import { SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
+import { getProductAvailableSizes, getProductSizeInfo } from '../data/products';
 
 export default function ProductCard({
   product,
   onProductSelect,
   onAddToCart,
-  onAddToWishlist,
-  isWishlisted = false,
 }) {
-  const [selectedSize, setSelectedSize] = useState('50ml');
+  const availableSizes = getProductAvailableSizes(product);
+  const [selectedSize, setSelectedSize] = useState(availableSizes[availableSizes.length - 1] || '50ml');
   const [justAdded, setJustAdded] = useState(false);
 
   const {
@@ -95,7 +94,7 @@ export default function ProductCard({
 
         {/* Direct Size Selection Pills (No bulky box, no overflow) */}
         <div className="luxury-size-pills-row" onClick={(e) => e.stopPropagation()}>
-          {SIZE_OPTIONS.map((sz) => (
+          {availableSizes.map((sz) => (
             <button
               key={sz}
               type="button"

@@ -1,43 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Container } from 'react-bootstrap';
-import { allProducts, SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
+import { standardProducts, allProducts } from '../data/products';
+import KairaGridCard from './KairaGridCard';
 
 export default function ModernClassics({
   onProductSelect,
   onAddToCart,
-  onAddToWishlist,
-  wishlist = [],
   onSeeAll,
 }) {
-  const [addedId, setAddedId] = useState(null);
-  const [selectedSizes, setSelectedSizes] = useState({
-    1: '50ml',
-    2: '50ml',
-    3: '50ml',
-    4: '50ml',
-    5: '50ml',
-    6: '50ml',
-  });
-
-  // Display only 1 row of products on the homepage:
-  // 4 items on desktop (1 row in 4-col grid)
-  const homeProducts = allProducts.slice(0, 4);
-
-  const handleSizeChange = (e, productId, size) => {
-    e.stopPropagation();
-    setSelectedSizes((prev) => ({ ...prev, [productId]: size }));
-  };
-
-  const handleQuickAdd = (e, product) => {
-    e.stopPropagation();
-    const size = selectedSizes[product.id] || '50ml';
-    const { price } = getProductSizeInfo(product, size);
-    onAddToCart(product, 1, size, price);
-    setAddedId(product.id);
-    setTimeout(() => {
-      setAddedId((curr) => (curr === product.id ? null : curr));
-    }, 1500);
-  };
+  // Display only 1 row of bestsellers on the homepage:
+  // 4 items on desktop (1 row in 4-col grid), 4 items in 2 lines on mobile (2x2)
+  const homeProducts = standardProducts.slice(0, 4);
 
   return (
     <section className="kaira-human-classics-section" id="modern-classics">
@@ -67,147 +40,27 @@ export default function ModernClassics({
           </div>
         </div>
 
-        {/* 4 Products Showcase:
-            - Desktop/Tablet (>= 768px): 4 items in 1 line (4 columns)
-            - Mobile (< 768px): 4 items in 2 lines (2 columns x 2 rows) */}
+        {/* 4 Products Showcase: 4 in 1 line on desktop, 4 in 2 lines on mobile */}
         <div className="kaira-human-grid">
-          {homeProducts.map((product) => {
-            const currentSize = selectedSizes[product.id] || '50ml';
-            const { price: currentPrice, originalPrice, image: activeImage } = getProductSizeInfo(
-              product,
-              currentSize
-            );
-            const isWishlisted = wishlist.some((w) => w.id === product.id);
-
-            return (
-              <div
-                key={product.id}
-                className="kaira-human-card"
-                onClick={() => onProductSelect(product)}
-              >
-                {/* Visual Stage */}
-                <div className="kaira-human-stage">
-                  {/* Subtle, quiet single badge */}
-                  <span className="kaira-subtle-badge">35% PURE OIL</span>
-
-                  {/* Flacon Image */}
-                  <div className="flacon-holder">
-                    <img
-                      src={activeImage}
-                      alt={`${product.title} ${currentSize}`}
-                      className="flacon-img"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Slide-Up Quick View on Hover */}
-                  <div className="hover-action-wrap">
-                    <button
-                      type="button"
-                      className="hover-quick-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onProductSelect(product);
-                      }}
-                    >
-                      QUICK VIEW
-                    </button>
-                  </div>
-                </div>
-
-                {/* Card Editorial Details */}
-                <div className="kaira-human-body">
-                  <div className="d-flex justify-content-between align-items-baseline mb-1">
-                    <span className="brand-tag">KAIRA</span>
-                    <span className="category-tag">{product.category.toUpperCase()}</span>
-                  </div>
-
-                  <h3 className="product-title">{product.title}</h3>
-                  <p className="product-notes" title={product.notes}>
-                    {product.notes}
-                  </p>
-
-                  {/* Pricing Row - Clean, Uncongested */}
-                  <div className="kaira-card-pricing-row">
-                    <span className="final-price">{currentPrice}</span>
-                    {originalPrice && <span className="old-price">{originalPrice}</span>}
-                  </div>
-
-                  {/* Flacon Size Selector - Dedicated Full-Width Row */}
-                  <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
-                    {SIZE_OPTIONS.map((sz) => (
-                      <button
-                        key={sz}
-                        type="button"
-                        className={`kaira-size-pill ${currentSize === sz ? 'active' : ''}`}
-                        onClick={(e) => handleSizeChange(e, product.id, sz)}
-                      >
-                        {getProductSizeInfo(product, sz).label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Add to Cart */}
-                  <button
-                    type="button"
-                    className={`add-bag-btn ${addedId === product.id ? 'added' : ''}`}
-                    onClick={(e) => handleQuickAdd(e, product)}
-                    aria-label={`Add ${product.title} to cart`}
-                  >
-                    {addedId === product.id ? (
-                      <>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          style={{ flexShrink: 0 }}
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>ADDED TO CART</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          style={{ flexShrink: 0 }}
-                        >
-                          <circle cx="9" cy="21" r="1" />
-                          <circle cx="20" cy="21" r="1" />
-                          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                        </svg>
-                        <span>ADD TO CART</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+          {homeProducts.map((product) => (
+            <KairaGridCard
+              key={product.id}
+              product={product}
+              onProductSelect={onProductSelect}
+              onAddToCart={onAddToCart}
+            />
+          ))}
         </div>
 
-        {/* See All Products Redirect CTA Button */}
-        <div className="text-center mt-4 pt-2">
+        {/* Prominent Dedicated Button CTA to All Products Page */}
+        <div className="text-center mt-4 mt-lg-5">
           <button
             type="button"
-            className="kaira-ref-cta-btn d-inline-flex align-items-center gap-2"
+            className="btn kaira-see-all-primary-btn"
             onClick={onSeeAll}
-            aria-label="View all products on dedicated page"
           >
             <span>See All Products ({allProducts.length})</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '6px' }}>
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>

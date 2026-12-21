@@ -11,6 +11,10 @@ import swyAbsolutelyImg from '../assets/products/stronger_with_you_absolutely.we
 import gissahAkoyaImg from '../assets/products/gissah_akoya.webp';
 import bleuDeChanelImg from '../assets/products/bleu_de_chanel.webp';
 import bottle10mlImg from '../assets/products/bottle_10ml.webp';
+import sigLavenderOudImg from '../assets/products/sig_lavender_oud.webp';
+import sigAuraImg from '../assets/products/sig_aura.webp';
+import sigClassicOudImg from '../assets/products/sig_classic_oud.webp';
+import sigWaveImg from '../assets/products/sig_wave.webp';
 
 export const BOTTLE_10ML_IMAGE = bottle10mlImg;
 export const SIZE_OPTIONS = ['10ml', '30ml', '50ml'];
@@ -23,13 +27,25 @@ const TEN_ML_TIER = {
   image: bottle10mlImg,
 };
 
+export function getProductAvailableSizes(product) {
+  if (product?.availableSizes && product.availableSizes.length > 0) {
+    return product.availableSizes;
+  }
+  return SIZE_OPTIONS;
+}
+
 export function getProductSizeInfo(product, sizeKey = '50ml') {
   const fallback =
     sizeKey === '10ml'
       ? TEN_ML_TIER
       : sizeKey === '30ml'
       ? { price: '₹349', originalPrice: '₹459', label: '30 ML', hint: '30ml Pocket Bottle' }
-      : { price: '₹599', originalPrice: '₹799', label: '50 ML', hint: '50ml Full Bottle' };
+      : {
+          price: product?.price || '₹599',
+          originalPrice: product?.originalPrice || '₹799',
+          label: product?.singleSizeLabel || '50 ML',
+          hint: product?.singleSizeHint || '50ml Full Bottle',
+        };
 
   const sizeData = product?.sizes?.[sizeKey] || {};
   const label = sizeData.label || fallback.label;
@@ -43,6 +59,7 @@ export function getProductSizeInfo(product, sizeKey = '50ml') {
 
 export const CATEGORIES = {
   ALL: 'all',
+  SIGNATURE: 'signature',
   WOODY: 'woody',
   ORIENTAL: 'oriental',
   FLORAL: 'floral',
@@ -461,7 +478,162 @@ const baseProducts = [
   },
 ];
 
-export const allProducts = baseProducts.map((product) => ({
+export const signatureProducts = [
+  {
+    id: 13,
+    brand: 'KAIRA PERFUMES',
+    title: 'KAIRA Lavender Oud',
+    subtitle: 'KAIRA Signature Exclusive — Lavender Oud',
+    category: CATEGORIES.SIGNATURE,
+    secondaryCategory: CATEGORIES.WOODY,
+    isSignatureExclusive: true,
+    availableSizes: ['50ml'],
+    singleSizeLabel: 'FULL BOTTLE',
+    singleSizeHint: 'Signature Exclusive Bottle',
+    concentration: 'Signature Extrait de Parfum',
+    oilConcentration: 'Signature Exclusive',
+    volume: 'Signature Edition',
+    notes: 'Lavender • Hyacinth • Iris • Jasmine • Agarwood Oud • Musk',
+    price: '₹900',
+    originalPrice: '₹1,150',
+    salePrice: '₹900',
+    discount: '-22%',
+    sizes: {
+      '50ml': { price: '₹900', originalPrice: '₹1,150', label: 'FULL BOTTLE', hint: 'Signature Exclusive Bottle' },
+    },
+    isBestSeller: true,
+    isOnSale: true,
+    isNewArrival: true,
+    badge: 'SIGNATURE',
+    accentColor: '#6d28d9',
+    image: sigLavenderOudImg,
+    rating: 5,
+    reviewCount: 284,
+    scentFamily: 'Aromatic Lavender & Aged Oud',
+    description:
+      'An aromatic luxury composition opening with Lavender, Hyacinth, and Fruits, unfolding into an elegant floral heart of Iris, Jasmine, and Pink Pepper over a lasting base of Oud (Agarwood), Amber, and Musk.',
+    topNotes: ['Lavender', 'Hyacinth', 'Fruits'],
+    heartNotes: ['Iris', 'Jasmine', 'Pink Pepper'],
+    baseNotes: ['Oud (Agarwood)', 'Amber', 'Musk'],
+    highlights: ['KAIRA Signature Bottle', 'Aromatic Lavender & Oud', 'Long-Lasting Extrait'],
+  },
+  {
+    id: 14,
+    brand: 'KAIRA PERFUMES',
+    title: 'KAIRA Aura',
+    subtitle: 'KAIRA Signature Exclusive — Aura',
+    category: CATEGORIES.SIGNATURE,
+    secondaryCategory: CATEGORIES.GOURMAND,
+    isSignatureExclusive: true,
+    availableSizes: ['50ml'],
+    singleSizeLabel: 'BOX + BOTTLE',
+    singleSizeHint: 'Signature Bottle with Luxury Box',
+    concentration: 'Extrait de Parfum',
+    oilConcentration: 'Extrait de Parfum',
+    volume: 'Extrait Bottle + Box',
+    notes: 'Coconut Powder • Heliotrope • Madagascar Vanilla • Palo Santo • White Musks',
+    price: '₹750',
+    originalPrice: '₹950',
+    salePrice: '₹750',
+    discount: '-21%',
+    sizes: {
+      '50ml': { price: '₹750', originalPrice: '₹950', label: 'BOX + BOTTLE', hint: 'Signature Bottle with Luxury Box' },
+    },
+    isBestSeller: true,
+    isOnSale: true,
+    isNewArrival: true,
+    badge: 'SIGNATURE',
+    accentColor: '#db2777',
+    image: sigAuraImg,
+    rating: 5,
+    reviewCount: 246,
+    scentFamily: 'Creamy Coconut, Vanilla & Woods',
+    description:
+      'Opening with airy coconut powder and soft heliotrope for a fluffy lift rather than heavy sweetness. Anchored by rich, dark Madagascar vanilla absolute, structured with dry woody palo santo, luminous white musks, and rich Venezuelan tonka bean absolute depth.',
+    topNotes: ['Airy Coconut Powder', 'Soft Heliotrope'],
+    heartNotes: ['Madagascar Vanilla Absolute'],
+    baseNotes: ['Woody Palo Santo', 'White Musks', 'Venezuelan Tonka Bean'],
+    highlights: ['Includes Pink Presentation Box', 'Extrait de Parfum', 'Creamy Vanilla & Palo Santo'],
+  },
+  {
+    id: 15,
+    brand: 'KAIRA PERFUMES',
+    title: 'KAIRA Classic Oud',
+    subtitle: 'KAIRA Signature Exclusive — Classic Oud',
+    category: CATEGORIES.SIGNATURE,
+    secondaryCategory: CATEGORIES.ORIENTAL,
+    isSignatureExclusive: true,
+    availableSizes: ['50ml'],
+    singleSizeLabel: '50 ML + BOX',
+    singleSizeHint: '50ml Bottle + Luxury Coffret Box',
+    concentration: 'Signature Extrait de Parfum',
+    oilConcentration: 'Signature Exclusive',
+    volume: '50 ML | Luxury Box',
+    notes: 'Cardamom • Saffron • Coffee • Suede • Tonka Bean • Amberwood',
+    price: '₹900',
+    originalPrice: '₹1,150',
+    salePrice: '₹900',
+    discount: '-22%',
+    sizes: {
+      '50ml': { price: '₹900', originalPrice: '₹1,150', label: '50 ML + BOX', hint: '50ml Bottle + Luxury Coffret Box' },
+    },
+    isBestSeller: true,
+    isOnSale: true,
+    isNewArrival: true,
+    badge: 'SIGNATURE',
+    accentColor: '#92400e',
+    image: sigClassicOudImg,
+    rating: 5,
+    reviewCount: 318,
+    scentFamily: 'Spiced Saffron, Coffee & Smoky Woods',
+    description:
+      'A rich luxury presentation opening with Cardamom, Saffron, Boozy Notes, and Cade (smoky juniper tar), deepening into a warm heart of Cistus, Suede, Benzoin, and Coffee over Tonka Bean, Vanilla, Labdanum, Guaiacwood, and Amberwood.',
+    topNotes: ['Cardamom', 'Saffron', 'Boozy Notes', 'Cade (Smoky Juniper Tar)'],
+    heartNotes: ['Cistus', 'Suede', 'Benzoin', 'Coffee'],
+    baseNotes: ['Tonka Bean', 'Vanilla', 'Labdanum', 'Guaiacwood', 'Amberwood'],
+    highlights: ['Includes Luxury Black Box', 'Smoky Saffron & Coffee', '50 ML Extrait'],
+  },
+  {
+    id: 16,
+    brand: 'KAIRA PERFUMES',
+    title: 'KAIRA Wave',
+    subtitle: 'KAIRA Signature Exclusive — Wave',
+    category: CATEGORIES.SIGNATURE,
+    secondaryCategory: CATEGORIES.FRESH,
+    isSignatureExclusive: true,
+    availableSizes: ['50ml'],
+    singleSizeLabel: 'BOX + BOTTLE',
+    singleSizeHint: 'Signature Bottle with Teal Box',
+    concentration: 'Extrait de Parfum',
+    oilConcentration: 'Extrait de Parfum',
+    volume: 'Extrait Bottle + Box',
+    notes: 'Citron • Calabrian Bergamot • Tunisian Neroli • Ginger • Black Tea • Ambroxan',
+    price: '₹750',
+    originalPrice: '₹950',
+    salePrice: '₹750',
+    discount: '-21%',
+    sizes: {
+      '50ml': { price: '₹750', originalPrice: '₹950', label: 'BOX + BOTTLE', hint: 'Signature Bottle with Teal Box' },
+    },
+    isBestSeller: true,
+    isOnSale: true,
+    isNewArrival: true,
+    badge: 'SIGNATURE',
+    accentColor: '#0284c7',
+    image: sigWaveImg,
+    rating: 5,
+    reviewCount: 295,
+    scentFamily: 'Sparkling Citrus, Neroli & Black Tea',
+    description:
+      'Vibrant Mediterranean citrus top notes of Citron, Calabrian Bergamot, and Sicilian Orange unfold into a spiced floral heart of Tunisian Neroli, Nigerian Ginger, and Ceylon Cinnamon, resting on Chinese Black Tea, Ambroxan, Guaiac Wood, and Olibanum.',
+    topNotes: ['Citron', 'Calabrian Bergamot', 'Sicilian Orange'],
+    heartNotes: ['Tunisian Neroli', 'Nigerian Ginger', 'Ceylon Cinnamon'],
+    baseNotes: ['Chinese Black Tea', 'Ambroxan', 'Guaiac Wood', 'Olibanum'],
+    highlights: ['Includes Teal Presentation Box', 'Citrus, Ginger & Black Tea', 'Extrait de Parfum'],
+  },
+];
+
+export const standardProducts = baseProducts.map((product) => ({
   ...product,
   bottle10mlImage: bottle10mlImg,
   sizes: {
@@ -469,3 +641,5 @@ export const allProducts = baseProducts.map((product) => ({
     ...(product.sizes || {}),
   },
 }));
+
+export const allProducts = [...standardProducts, ...signatureProducts];

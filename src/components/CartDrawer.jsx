@@ -24,7 +24,10 @@ export default function CartDrawer({
     if (cartItems.length === 0) return '';
     const itemsList = cartItems
       .map((item, idx) => {
-        return `${idx + 1}. *${item.title}* (${item.selectedVolume || '50ml'})
+        const volLabel = item.isSignatureExclusive
+          ? item.singleSizeLabel || 'Signature Edition'
+          : item.selectedVolume || '50ml';
+        return `${idx + 1}. *${item.title}* (${volLabel})
    • Qty: ${item.quantity}
    • Price: ${item.price}`;
       })
@@ -194,10 +197,14 @@ Please confirm my order and share payment instructions. Thank you!`;
                       </h4>
                       <div className="d-flex align-items-center gap-2 mb-2">
                         <span className="badge bg-light text-dark border" style={{ fontSize: '10px' }}>
-                          {item.selectedVolume}
+                          {item.isSignatureExclusive
+                            ? item.singleSizeLabel || 'Full Bottle'
+                            : item.selectedVolume}
                         </span>
                         <span className="text-muted" style={{ fontSize: '10px' }}>
-                          {item.selectedVolume === '10ml'
+                          {item.isSignatureExclusive
+                            ? 'KAIRA Signature Exclusive'
+                            : item.selectedVolume === '10ml'
                             ? 'Travel Spray Bottle'
                             : item.selectedVolume === '30ml'
                             ? 'Pocket Luxury'
