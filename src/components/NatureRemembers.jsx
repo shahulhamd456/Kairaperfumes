@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import { allProducts } from '../data/products';
+import { perfumeProducts } from '../data/products';
 import Icon from './Icon';
 
 export default function NatureRemembers({ onProductSelect }) {
-  const [activeFragranceId, setActiveFragranceId] = useState(allProducts[0].id);
+  const [activeFragranceId, setActiveFragranceId] = useState(perfumeProducts[0].id);
 
   const activeProduct =
-    allProducts.find((p) => p.id === activeFragranceId) || allProducts[0];
+    perfumeProducts.find((p) => p.id === activeFragranceId) || perfumeProducts[0];
 
   return (
     <section className="kaira-notes-section" id="nature-remembers">
@@ -29,7 +29,7 @@ export default function NatureRemembers({ onProductSelect }) {
         {/* Fragrance Switcher Tabs: Horizontal Scrollable Track on Mobile, Centered on Desktop */}
         <div className="kaira-notes-tab-track-wrap mb-4 mb-lg-5">
           <div className="kaira-notes-tab-track">
-            {allProducts.map((p) => {
+            {perfumeProducts.map((p) => {
               const isActive = activeFragranceId === p.id;
               return (
                 <button

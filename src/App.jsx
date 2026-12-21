@@ -6,6 +6,7 @@ import SignatureCollections from './components/SignatureCollections';
 import ScentFamilies from './components/ScentFamilies';
 import ModernClassics from './components/ModernClassics';
 import SignatureExclusives from './components/SignatureExclusives';
+import BakhoorCollection from './components/BakhoorCollection';
 import NatureRemembers from './components/NatureRemembers';
 import StoriesInScent from './components/StoriesInScent';
 import FounderStory from './components/FounderStory';
@@ -203,6 +204,13 @@ function App() {
 
             {/* 5. Single-Row Bestselling Perfumes (Teaser with See All link) */}
             <ModernClassics
+              onProductSelect={handleProductSelect}
+              onAddToCart={handleAddToCart}
+              onSeeAll={handleNavigateToProducts}
+            />
+
+            {/* 6. Bakhoor & Burners Showcase */}
+            <BakhoorCollection
               onProductSelect={handleProductSelect}
               onAddToCart={handleAddToCart}
               onSeeAll={handleNavigateToProducts}

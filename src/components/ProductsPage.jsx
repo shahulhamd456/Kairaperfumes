@@ -14,8 +14,9 @@ export default function ProductsPage({
     allProducts.filter((p) => p.category === cat || p.secondaryCategory === cat).length;
 
   const categories = [
-    { label: 'All Fragrances', value: 'all', count: allProducts.length },
+    { label: 'All Products', value: 'all', count: allProducts.length },
     { label: 'Signature Exclusives', value: CATEGORIES.SIGNATURE, count: countByCat(CATEGORIES.SIGNATURE) },
+    { label: 'Bakhoor & Burners', value: CATEGORIES.BAKHOOR, count: countByCat(CATEGORIES.BAKHOOR) },
     { label: 'Floral & Rose', value: CATEGORIES.FLORAL, count: countByCat(CATEGORIES.FLORAL) },
     { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: countByCat(CATEGORIES.ORIENTAL) },
     { label: 'Woody & Leather', value: CATEGORIES.WOODY, count: countByCat(CATEGORIES.WOODY) },
@@ -66,10 +67,10 @@ export default function ProductsPage({
 
         {/* Page Hero Header */}
         <div className="kaira-products-page-header text-center mb-5">
-          <span className="kaira-editorial-label">✦ HAUTE PARFUMERIE COLLECTION ✦</span>
-          <h1 className="kaira-editorial-heading mb-2">All Fragrances</h1>
+          <span className="kaira-editorial-label">✦ KAIRA CURATED COLLECTION ✦</span>
+          <h1 className="kaira-editorial-heading mb-2">Perfumes, Bakhoor & Burners</h1>
           <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '680px' }}>
-            Explore our KAIRA Signature Exclusives (Lavender Oud, Aura, Classic Oud, Wave) alongside our 35% pure oil collection available in 10 ML (₹160), 30 ML (₹349), and 50 ML (₹599).
+            Explore our KAIRA Signature Exclusives, our 35% pure oil perfume collection (10 ML, 30 ML & 50 ML), plus authentic Oud Bakhoor and handcrafted Mabkhara burners.
           </p>
           <div className="kaira-signature-divider mt-2 mb-4">
             <span className="divider-line" />
@@ -125,7 +126,7 @@ export default function ProductsPage({
               onProductSelect={onProductSelect}
               onAddToCart={onAddToCart}
               showQuickViewIcon
-              brandLabel="KAIRA PERFUMES"
+              brandLabel={product.isBakhoorItem ? product.brand : 'KAIRA PERFUMES'}
               showDiscount
             />
           ))}

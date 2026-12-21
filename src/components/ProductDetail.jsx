@@ -68,11 +68,11 @@ export default function ProductDetail({
       <Row className="gy-3 gy-md-5 gx-md-5 mb-3 mb-md-5 align-items-start">
         {/* Left Column: Master Flacon Visual Stage */}
         <Col lg={6}>
-          <div className="detail-gallery-main luxury-detail-stage">
+          <div className={`detail-gallery-main luxury-detail-stage ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}>
             <img
               src={activeStageImage}
-              alt={`${product.title} ${previewMode === '10ml' ? '10 ML Travel Bottle' : 'Signature Bottle'}`}
-              className="detail-hero-img"
+              alt={`${product.title} ${previewMode === '10ml' ? '10 ML Travel Bottle' : ''}`}
+              className={`detail-hero-img ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}
             />
             <div className="detail-image-badge-pill">
               <Icon name="verified" size={15} style={{ color: '#c59a3f' }} />
@@ -85,7 +85,7 @@ export default function ProductDetail({
           </div>
 
           {/* Clickable Bottle Gallery Switcher (for multi-size standard perfumes) */}
-          {!product.isSignatureExclusive && (
+          {!product.isSignatureExclusive && !product.isBakhoorItem && (
             <div className="detail-gallery-thumbs justify-content-center mt-2">
               <button
                 type="button"
@@ -108,29 +108,81 @@ export default function ProductDetail({
             </div>
           )}
 
-          {/* Key Accords Feature Row */}
+          {/* Key Accords / Craft Feature Row */}
           <div className="detail-accords-strip mt-2 mt-md-4">
-            <div className="accord-chip">
-              <Icon name="timer" size={20} />
-              <div>
-                <strong>14+ Hours</strong>
-                <small>Long Longevity</small>
-              </div>
-            </div>
-            <div className="accord-chip">
-              <Icon name="water_drop" size={20} />
-              <div>
-                <strong>35% Pure Oil</strong>
-                <small>Fine French Oils</small>
-              </div>
-            </div>
-            <div className="accord-chip">
-              <Icon name="air" size={20} />
-              <div>
-                <strong>Enveloping</strong>
-                <small>Rich Scent Trail</small>
-              </div>
-            </div>
+            {product.isBurner ? (
+              <>
+                <div className="accord-chip">
+                  <Icon name="verified" size={20} />
+                  <div>
+                    <strong>Mabkhara</strong>
+                    <small>Bakhoor Burner</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="nature" size={20} />
+                  <div>
+                    <strong>Heat-Safe</strong>
+                    <small>Safe Craftsmanship</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="air" size={20} />
+                  <div>
+                    <strong>Even Diffusion</strong>
+                    <small>For Oud & Resins</small>
+                  </div>
+                </div>
+              </>
+            ) : product.isBakhoorItem ? (
+              <>
+                <div className="accord-chip">
+                  <Icon name="nature" size={20} />
+                  <div>
+                    <strong>Oud Bakhoor</strong>
+                    <small>Home Incense</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="water_drop" size={20} />
+                  <div>
+                    <strong>Rich Smoke</strong>
+                    <small>Amber & Sandalwood</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="air" size={20} />
+                  <div>
+                    <strong>Majlis & Home</strong>
+                    <small>Long Lingering</small>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="accord-chip">
+                  <Icon name="timer" size={20} />
+                  <div>
+                    <strong>14+ Hours</strong>
+                    <small>Long Longevity</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="water_drop" size={20} />
+                  <div>
+                    <strong>35% Pure Oil</strong>
+                    <small>Fine French Oils</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="air" size={20} />
+                  <div>
+                    <strong>Enveloping</strong>
+                    <small>Rich Scent Trail</small>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </Col>
 
@@ -187,7 +239,13 @@ export default function ProductDetail({
             <div className="detail-size-section mb-3 mb-md-4">
               <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-2">
                 <span className="label-caps" style={{ color: 'var(--on-surface-variant)' }}>
-                  {product.isSignatureExclusive ? 'Signature Edition' : 'Select Bottle Size'}
+                  {product.isBurner
+                    ? 'Burner Edition'
+                    : product.isBakhoorItem
+                    ? 'Bakhoor Edition'
+                    : product.isSignatureExclusive
+                    ? 'Signature Edition'
+                    : 'Select Bottle Size'}
                 </span>
                 <span className="detail-size-guide-hint">{currentSizeHint}</span>
               </div>
@@ -206,11 +264,16 @@ export default function ProductDetail({
                         <span className="size-cost">{info.price}</span>
                         <span className="size-mrp">MRP {info.originalPrice}</span>
                       </div>
-                      {!product.isSignatureExclusive && sz === '50ml' && (
+                      {!product.isSignatureExclusive && !product.isBakhoorItem && sz === '50ml' && (
                         <span className="size-badge-value">Most Popular</span>
                       )}
                       {product.isSignatureExclusive && (
                         <span className="size-badge-value">Signature Exclusive</span>
+                      )}
+                      {product.isBakhoorItem && (
+                        <span className="size-badge-value">
+                          {product.isBurner ? 'Single Burner' : 'Oud Bakhoor'}
+                        </span>
                       )}
                     </button>
                   );
@@ -262,19 +325,29 @@ export default function ProductDetail({
               </button>
             </div>
 
-            {/* ── Olfactory Notes Architecture (Pyramid) ── */}
+            {/* ── Notes / Craftsmanship Breakdown ── */}
             <div className="olfactory-pyramid-card mb-4">
               <div className="pyramid-header">
                 <Icon name="nature" size={20} style={{ color: '#c59a3f' }} />
-                <h4 className="pyramid-title">Fragrance Notes Breakdown</h4>
+                <h4 className="pyramid-title">
+                  {product.isBurner
+                    ? 'Craftsmanship & Features'
+                    : product.isBakhoorItem
+                    ? 'Bakhoor Aroma Profile'
+                    : 'Fragrance Notes Breakdown'}
+                </h4>
               </div>
 
-              {/* Top Notes */}
+              {/* Tier 1 */}
               {product.topNotes && (
                 <div className="pyramid-tier">
                   <div className="pyramid-tier-label">
-                    <span className="tier-badge">TOP NOTES</span>
-                    <span className="tier-timing">The First Impression (0 - 30 min)</span>
+                    <span className="tier-badge">
+                      {product.isBurner ? 'MATERIAL & FINISH' : product.isBakhoorItem ? 'OPENING AROMA' : 'TOP NOTES'}
+                    </span>
+                    <span className="tier-timing">
+                      {product.isBurner ? 'Exterior Build' : product.isBakhoorItem ? 'First Smoke Release' : 'The First Impression (0 - 30 min)'}
+                    </span>
                   </div>
                   <div className="pyramid-tags">
                     {product.topNotes.map((note, idx) => (
@@ -286,12 +359,16 @@ export default function ProductDetail({
                 </div>
               )}
 
-              {/* Heart Notes */}
+              {/* Tier 2 */}
               {product.heartNotes && (
                 <div className="pyramid-tier">
                   <div className="pyramid-tier-label">
-                    <span className="tier-badge">HEART NOTES</span>
-                    <span className="tier-timing">The Soul & Character (30 min - 4 hrs)</span>
+                    <span className="tier-badge">
+                      {product.isBurner ? 'DESIGN DETAIL' : product.isBakhoorItem ? 'HEART CHARACTER' : 'HEART NOTES'}
+                    </span>
+                    <span className="tier-timing">
+                      {product.isBurner ? 'Artisanal Accents' : product.isBakhoorItem ? 'Core Oud & Resin' : 'The Soul & Character (30 min - 4 hrs)'}
+                    </span>
                   </div>
                   <div className="pyramid-tags">
                     {product.heartNotes.map((note, idx) => (
@@ -303,12 +380,16 @@ export default function ProductDetail({
                 </div>
               )}
 
-              {/* Base Notes */}
+              {/* Tier 3 */}
               {product.baseNotes && (
                 <div className="pyramid-tier">
                   <div className="pyramid-tier-label">
-                    <span className="tier-badge">BASE NOTES</span>
-                    <span className="tier-timing">The Lingering Sillage (4 - 14+ hrs)</span>
+                    <span className="tier-badge">
+                      {product.isBurner ? 'FUNCTION & BASE' : product.isBakhoorItem ? 'LINGERING BASE' : 'BASE NOTES'}
+                    </span>
+                    <span className="tier-timing">
+                      {product.isBurner ? 'Structure & Utility' : product.isBakhoorItem ? 'Warm Home Trail' : 'The Lingering Sillage (4 - 14+ hrs)'}
+                    </span>
                   </div>
                   <div className="pyramid-tags">
                     {product.baseNotes.map((note, idx) => (
@@ -323,26 +404,49 @@ export default function ProductDetail({
 
             {/* Accordions */}
             <div className="detail-accordion">
-              {[
-                {
-                  id: 'craftsmanship',
-                  title: '35% Oil Concentration & Maceration',
-                  content:
-                    'Crafted using authentic high-grade fragrance oils distilled in Grasse and Dubai. At 35% oil concentration, this formulation boasts extraordinary molecular density that bonds directly to pulse points, offering unyielding performance without alcohol evaporation harshness.',
-                },
-                {
-                  id: 'application',
-                  title: 'Ritual of Application ("كل رشة لها أثر")',
-                  content:
-                    'Apply 2-3 sprays directly on clean pulse points: the base of the neck, collarbones, and inner wrists. Do not rub the wrists together, as rubbing breaks the delicate top note molecules.',
-                },
-                {
-                  id: 'shipping',
-                  title: 'Fast Dispatch & Safe Transit Guarantee',
-                  content:
-                    'Each flacon is cushioned in custom-molded shockproof luxury packaging. Dispatched within 24 hours with real-time tracking across India. 100% satisfaction and authenticity guaranteed.',
-                },
-              ].map((panel) => (
+              {(product.isBakhoorItem
+                ? [
+                    {
+                      id: 'craftsmanship',
+                      title: product.isBurner ? 'Artisanal Craft & Care' : 'Authentic Agarwood & Bakhoor Blend',
+                      content: product.isBurner
+                        ? 'Designed specifically for burning bakhoor cakes, oud wood chips, and resin incense safely. Allow the metallic insert or wooden chamber to cool completely before emptying ash from the tray or drawer.'
+                        : 'Traditional incense formulated with agarwood (oud) powder, soothing aromatic resins, sandalwood, and rich amber oils. Crafted solely for home, clothing, and majlis burning.',
+                    },
+                    {
+                      id: 'application',
+                      title: 'How to Use Your Mabkhara & Bakhoor',
+                      content:
+                        'Light a quick-lighting charcoal disc in your bakhoor burner until the edges gently turn silver-grey with ash. Place a small piece of KAIRA bakhoor on top to release calming, long-lasting aromatic smoke throughout your space.',
+                    },
+                    {
+                      id: 'shipping',
+                      title: 'Fast Dispatch & Safe Transit Guarantee',
+                      content:
+                        'Each jar and mabkhara is carefully cushioned in protective packaging for safe shipping across India within 24 hours.',
+                    },
+                  ]
+                : [
+                    {
+                      id: 'craftsmanship',
+                      title: '35% Oil Concentration & Maceration',
+                      content:
+                        'Crafted using authentic high-grade fragrance oils distilled in Grasse and Dubai. At 35% oil concentration, this formulation boasts extraordinary molecular density that bonds directly to pulse points, offering unyielding performance without alcohol evaporation harshness.',
+                    },
+                    {
+                      id: 'application',
+                      title: 'Ritual of Application ("كل رشة لها أثر")',
+                      content:
+                        'Apply 2-3 sprays directly on clean pulse points: the base of the neck, collarbones, and inner wrists. Do not rub the wrists together, as rubbing breaks the delicate top note molecules.',
+                    },
+                    {
+                      id: 'shipping',
+                      title: 'Fast Dispatch & Safe Transit Guarantee',
+                      content:
+                        'Each flacon is cushioned in custom-molded shockproof luxury packaging. Dispatched within 24 hours with real-time tracking across India. 100% satisfaction and authenticity guaranteed.',
+                    },
+                  ]
+              ).map((panel) => (
                 <div className="detail-accordion-item" key={panel.id}>
                   <button
                     type="button"

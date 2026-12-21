@@ -26,19 +26,14 @@ export default function ProductCard({
     }, 1400);
   };
 
-  const handleWishlistClick = (e) => {
-    e.stopPropagation();
-    onAddToWishlist(product);
-  };
-
   return (
     <div className="luxury-product-card" onClick={() => onProductSelect(product)}>
       {/* ── Media / Visual Stage ── */}
-      <div className="luxury-card-media">
+      <div className={`luxury-card-media ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}>
         <img
           src={activeImage}
-          alt={`${product.title} ${selectedSize}`}
-          className="luxury-card-img"
+          alt={product.isBakhoorItem ? product.title : `${product.title} ${selectedSize}`}
+          className={`luxury-card-img ${product.hasSimpleBg ? 'scene-bg-img' : ''}`}
           loading="lazy"
         />
 
@@ -75,8 +70,12 @@ export default function ProductCard({
       <div className="luxury-card-content">
         {/* Brand & Category Tag (Single clean line) */}
         <div className="luxury-card-meta">
-          <span className="luxury-meta-brand">KAIRA</span>
-          <span className="luxury-meta-category">{(product.category || 'EXTRAIT').toUpperCase()}</span>
+          <span className="luxury-meta-brand">
+            {product.isBakhoorItem ? product.brand : 'KAIRA'}
+          </span>
+          <span className="luxury-meta-category">
+            {(product.isBurner ? 'BURNER' : product.isBakhoorItem ? 'BAKHOOR' : product.category || 'EXTRAIT').toUpperCase()}
+          </span>
         </div>
 
         {/* Product Title */}

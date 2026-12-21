@@ -24,16 +24,17 @@ export default function CartDrawer({
     if (cartItems.length === 0) return '';
     const itemsList = cartItems
       .map((item, idx) => {
-        const volLabel = item.isSignatureExclusive
-          ? item.singleSizeLabel || 'Signature Edition'
-          : item.selectedVolume || '50ml';
+        const volLabel =
+          item.isSignatureExclusive || item.isBakhoorItem
+            ? item.singleSizeLabel || 'Standard Edition'
+            : item.selectedVolume || '50ml';
         return `${idx + 1}. *${item.title}* (${volLabel})
    • Qty: ${item.quantity}
    • Price: ${item.price}`;
       })
       .join('\n\n');
 
-    const totalBottles = cartItems.reduce((acc, it) => acc + it.quantity, 0);
+    const totalItems = cartItems.reduce((acc, it) => acc + it.quantity, 0);
 
     const message = 
 `✨ *NEW ORDER — KAIRA PERFUMES* ✨
@@ -44,7 +45,7 @@ Hello KAIRA, I would like to place an order:
 ${itemsList}
 
 ━━━━━━━━━━━━━━━━━━━━━
-📦 *Total Bottles:* ${totalBottles}
+📦 *Total Items:* ${totalItems}
 💰 *Subtotal Amount:* ₹${subtotal.toLocaleString('en-IN')}
 🚚 *Delivery:* Express Tracked Delivery Across India
 ━━━━━━━━━━━━━━━━━━━━━
@@ -197,12 +198,16 @@ Please confirm my order and share payment instructions. Thank you!`;
                       </h4>
                       <div className="d-flex align-items-center gap-2 mb-2">
                         <span className="badge bg-light text-dark border" style={{ fontSize: '10px' }}>
-                          {item.isSignatureExclusive
-                            ? item.singleSizeLabel || 'Full Bottle'
+                          {item.isSignatureExclusive || item.isBakhoorItem
+                            ? item.singleSizeLabel || 'Standard Edition'
                             : item.selectedVolume}
                         </span>
                         <span className="text-muted" style={{ fontSize: '10px' }}>
-                          {item.isSignatureExclusive
+                          {item.isBurner
+                            ? 'Bakhoor Burner (Mabkhara)'
+                            : item.isBakhoorItem
+                            ? 'KAIRA Oud Bakhoor'
+                            : item.isSignatureExclusive
                             ? 'KAIRA Signature Exclusive'
                             : item.selectedVolume === '10ml'
                             ? 'Travel Spray Bottle'

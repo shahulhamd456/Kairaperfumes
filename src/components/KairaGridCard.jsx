@@ -38,14 +38,14 @@ export default function KairaGridCard({
   return (
     <div className="kaira-human-card" onClick={() => onProductSelect(product)}>
       {/* Visual Stage */}
-      <div className="kaira-human-stage">
+      <div className={`kaira-human-stage ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}>
         <span className="kaira-subtle-badge">{product.badge || '35% PURE OIL'}</span>
 
         <div className="flacon-holder">
           <img
             src={activeImage}
-            alt={`${product.title} ${selectedSize}`}
-            className="flacon-img"
+            alt={product.isBakhoorItem ? product.title : `${product.title} ${selectedSize}`}
+            className={product.hasSimpleBg ? 'scene-bg-img' : 'flacon-img'}
             loading="lazy"
           />
         </div>
@@ -87,7 +87,14 @@ export default function KairaGridCard({
         <div className="d-flex justify-content-between align-items-baseline mb-1">
           <span className="brand-tag">{brandLabel}</span>
           <span className="category-tag">
-            {(product.isSignatureExclusive ? 'SIGNATURE' : product.category).toUpperCase()}
+            {(product.isBurner
+              ? 'BURNER'
+              : product.isBakhoorItem
+              ? 'BAKHOOR'
+              : product.isSignatureExclusive
+              ? 'SIGNATURE'
+              : product.category
+            ).toUpperCase()}
           </span>
         </div>
 

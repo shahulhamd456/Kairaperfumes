@@ -160,7 +160,7 @@ export default function Header({
                   {searchOpen && (
                     <input
                       type="text"
-                      placeholder="Search fragrances..."
+                      placeholder="Search perfumes, bakhoor & burners..."
                       value={searchQuery}
                       onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
                       className="kaira-header-search-input"
