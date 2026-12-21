@@ -3661,110 +3661,53 @@ a.hover-text-primary:hover {
   box-sizing: border-box;
 }
 
-/* Mobile 1-Tap Scent Switcher Bar (< 992px) */
-.kaira-mobile-scent-bar {
+/* Mobile Wrapped Luxury Pills Grid (< 992px) */
+.kaira-notes-mobile-pills {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  max-width: 440px;
+  gap: 7px;
+  max-width: 560px;
   margin: 0 auto;
 }
 
-.kaira-scent-step-btn {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1px solid var(--border-medium);
-  background: #ffffff;
-  color: #181716;
+.kaira-mobile-scent-chip {
+  font-size: 9.5px !important;
+  letter-spacing: 0.06em !important;
+  padding: 6px 11px !important;
+  gap: 5px !important;
+  white-space: nowrap;
+}
+
+.kaira-mobile-scent-chip .tab-dot {
+  width: 5px !important;
+  height: 5px !important;
+}
+
+.kaira-notes-more-toggle {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-}
-
-.kaira-scent-step-btn:active,
-.kaira-scent-step-btn:hover {
-  background: var(--accent-burgundy);
-  border-color: var(--accent-burgundy);
-  color: #ffffff;
-}
-
-.kaira-scent-select-wrap {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  background: var(--accent-burgundy);
-  border-radius: 999px;
-  height: 40px;
-  padding: 0 12px 0 14px;
-  box-shadow: 0 6px 16px rgba(64, 8, 19, 0.2);
-}
-
-.kaira-scent-count {
+  gap: 4px;
   font-family: var(--font-sans);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.78);
-  padding-right: 8px;
-  margin-right: 8px;
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.kaira-scent-select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding-right: 22px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--accent-burgundy);
+  background: rgba(64, 8, 19, 0.04);
+  color: var(--accent-burgundy);
   cursor: pointer;
-  outline: none;
-  text-overflow: ellipsis;
+  transition: all 0.2s ease;
 }
 
-.kaira-scent-select option {
-  background: #ffffff;
-  color: #181716;
-  text-transform: none;
-  font-size: 13px;
-}
-
-.kaira-scent-select-arrow {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+.kaira-notes-more-toggle:hover,
+.kaira-notes-more-toggle:active {
+  background: var(--accent-burgundy);
   color: #ffffff;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-}
-
-.kaira-scent-bar-hint {
-  text-align: center;
-  margin: 7px 0 0;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  border-style: solid;
 }
 
 .kaira-notes-pill-tab {

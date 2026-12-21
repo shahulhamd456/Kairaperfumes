@@ -5,19 +5,18 @@ import Icon from './Icon';
 
 export default function NatureRemembers({ onProductSelect }) {
   const [activeFragranceId, setActiveFragranceId] = useState(perfumeProducts[0].id);
+  const [showAllMobileScents, setShowAllMobileScents] = useState(false);
 
   const activeProduct =
     perfumeProducts.find((p) => p.id === activeFragranceId) || perfumeProducts[0];
 
-  const activeIndex = Math.max(
-    0,
-    perfumeProducts.findIndex((p) => p.id === activeProduct.id)
-  );
-
-  const stepFragrance = (delta) => {
-    const nextIdx = (activeIndex + delta + perfumeProducts.length) % perfumeProducts.length;
-    setActiveFragranceId(perfumeProducts[nextIdx].id);
-  };
+  const INITIAL_MOBILE_COUNT = 6;
+  const mobileScents = showAllMobileScents
+    ? perfumeProducts
+    : perfumeProducts.slice(0, INITIAL_MOBILE_COUNT).some((p) => p.id === activeProduct.id)
+    ? perfumeProducts.slice(0, INITIAL_MOBILE_COUNT)
+    : [...perfumeProducts.slice(0, INITIAL_MOBILE_COUNT - 1), activeProduct];
+  const hiddenCount = perfumeProducts.length - INITIAL_MOBILE_COUNT;
 
   return (
     <section className="kaira-notes-section" id="nature-remembers">
@@ -57,49 +56,36 @@ export default function NatureRemembers({ onProductSelect }) {
           </div>
         </div>
 
-        {/* Mobile Effortless 1-Tap Switcher (< 992px): Prev / Instant Dropdown / Next */}
+        {/* Mobile Wrapped Luxury Pill Selector (< 992px): Zero dropdown, zero horizontal swiping */}
         <div className="d-lg-none mb-4">
-          <div className="kaira-mobile-scent-bar">
-            <button
-              type="button"
-              className="kaira-scent-step-btn"
-              onClick={() => stepFragrance(-1)}
-              aria-label="Previous fragrance"
-            >
-              <Icon name="chevron_left" size={18} />
-            </button>
-
-            <div className="kaira-scent-select-wrap">
-              <span className="kaira-scent-count">
-                {activeIndex + 1} / {perfumeProducts.length}
-              </span>
-              <select
-                className="kaira-scent-select"
-                value={activeProduct.id}
-                onChange={(e) => setActiveFragranceId(Number(e.target.value))}
-                aria-label="Choose perfume to view notes"
+          <div className="kaira-notes-mobile-pills">
+            {mobileScents.map((p) => {
+              const isActive = activeFragranceId === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`kaira-notes-pill-tab kaira-mobile-scent-chip ${isActive ? 'active' : ''}`}
+                  onClick={() => setActiveFragranceId(p.id)}
+                  aria-pressed={isActive}
+                >
+                  <span className="tab-dot" />
+                  <span className="tab-text">{p.title}</span>
+                </button>
+              );
+            })}
+            {hiddenCount > 0 && (
+              <button
+                type="button"
+                className="kaira-notes-more-toggle"
+                onClick={() => setShowAllMobileScents((prev) => !prev)}
+                aria-expanded={showAllMobileScents}
               >
-                {perfumeProducts.map((p, idx) => (
-                  <option key={p.id} value={p.id}>
-                    {idx + 1}. {p.title}
-                  </option>
-                ))}
-              </select>
-              <span className="kaira-scent-select-arrow" aria-hidden="true">
-                <Icon name="expand_more" size={16} />
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="kaira-scent-step-btn"
-              onClick={() => stepFragrance(1)}
-              aria-label="Next fragrance"
-            >
-              <Icon name="chevron_right" size={18} />
-            </button>
+                <span>{showAllMobileScents ? 'Show Less' : `+${hiddenCount} More Scents`}</span>
+                <Icon name={showAllMobileScents ? 'remove' : 'expand_more'} size={14} />
+              </button>
+            )}
           </div>
-          <p className="kaira-scent-bar-hint">Tap scent name to jump directly, or use arrows</p>
         </div>
 
         {/* Desktop 3-Column Layout */}
