@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
-import { allProducts, CATEGORIES } from '../data/products';
+import { allProducts, CATEGORIES, SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
 
 export default function ProductsPage({
   onProductSelect,
@@ -42,7 +42,7 @@ export default function ProductsPage({
   const handleQuickAdd = (e, product) => {
     e.stopPropagation();
     const size = selectedSizes[product.id] || '50ml';
-    const price = product.sizes?.[size]?.price || (size === '30ml' ? '₹349' : '₹599');
+    const { price } = getProductSizeInfo(product, size);
     onAddToCart(product, 1, size, price);
     setAddedId(product.id);
     setTimeout(() => {
@@ -88,8 +88,8 @@ export default function ProductsPage({
         <div className="kaira-products-page-header text-center mb-5">
           <span className="kaira-editorial-label">✦ HAUTE PARFUMERIE COLLECTION ✦</span>
           <h1 className="kaira-editorial-heading mb-2">All Fragrances</h1>
-          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '620px' }}>
-            Formulated with 35% pure concentrated perfume oils for 14+ hour longevity. Available in 30 ML travel flacons (₹349) and 50 ML full-size bottles (₹599).
+          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '640px' }}>
+            Formulated with 35% pure concentrated perfume oils for 14+ hour longevity. Available in 10 ML travel sprays (₹160), 30 ML bottles (₹349), and 50 ML full-size bottles (₹599).
           </p>
           <div className="kaira-signature-divider mt-2 mb-4">
             <span className="divider-line" />
@@ -140,9 +140,10 @@ export default function ProductsPage({
         <div className="kaira-human-grid mb-5">
           {filteredProducts.map((product) => {
             const currentSize = selectedSizes[product.id] || '50ml';
-            const currentPrice =
-              product.sizes?.[currentSize]?.price || (currentSize === '30ml' ? '₹349' : '₹599');
-            const originalPrice = product.sizes?.[currentSize]?.originalPrice;
+            const { price: currentPrice, originalPrice, image: activeImage } = getProductSizeInfo(
+              product,
+              currentSize
+            );
             const isWishlisted = wishlist.some((w) => w.id === product.id);
 
             return (
@@ -157,8 +158,8 @@ export default function ProductsPage({
 
                   <div className="flacon-holder">
                     <img
-                      src={product.image}
-                      alt={product.title}
+                      src={activeImage}
+                      alt={`${product.title} ${currentSize}`}
                       className="flacon-img"
                       loading="lazy"
                     />
@@ -201,22 +202,18 @@ export default function ProductsPage({
                     {product.discount && <span className="discount-tag">{product.discount}</span>}
                   </div>
 
-                  {/* Size Toggle Pills (30ml / 50ml, or 25 GM / 50 GM) */}
-                  <div className="kaira-card-sizes-row">
-                    <button
-                      type="button"
-                      className={`kaira-size-pill ${currentSize === '30ml' ? 'active' : ''}`}
-                      onClick={(e) => handleSizeChange(e, product.id, '30ml')}
-                    >
-                      {product.sizes?.['30ml']?.label || '30 ML'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`kaira-size-pill ${currentSize === '50ml' ? 'active' : ''}`}
-                      onClick={(e) => handleSizeChange(e, product.id, '50ml')}
-                    >
-                      {product.sizes?.['50ml']?.label || '50 ML'}
-                    </button>
+                  {/* Size Toggle Pills (10ml / 30ml / 50ml) */}
+                  <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
+                    {SIZE_OPTIONS.map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        className={`kaira-size-pill ${currentSize === sz ? 'active' : ''}`}
+                        onClick={(e) => handleSizeChange(e, product.id, sz)}
+                      >
+                        {getProductSizeInfo(product, sz).label}
+                      </button>
+                    ))}
                   </div>
 
                   {/* Add to Cart Button */}

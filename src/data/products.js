@@ -10,6 +10,36 @@ import alMajedOudNoirImg from '../assets/products/al_majed_oud_noir.webp';
 import swyAbsolutelyImg from '../assets/products/stronger_with_you_absolutely.webp';
 import gissahAkoyaImg from '../assets/products/gissah_akoya.webp';
 import bleuDeChanelImg from '../assets/products/bleu_de_chanel.webp';
+import bottle10mlImg from '../assets/products/bottle_10ml.webp';
+
+export const BOTTLE_10ML_IMAGE = bottle10mlImg;
+export const SIZE_OPTIONS = ['10ml', '30ml', '50ml'];
+
+const TEN_ML_TIER = {
+  price: '₹160',
+  originalPrice: '₹220',
+  label: '10 ML',
+  hint: '10ml Travel Spray',
+  image: bottle10mlImg,
+};
+
+export function getProductSizeInfo(product, sizeKey = '50ml') {
+  const fallback =
+    sizeKey === '10ml'
+      ? TEN_ML_TIER
+      : sizeKey === '30ml'
+      ? { price: '₹349', originalPrice: '₹459', label: '30 ML', hint: '30ml Pocket Bottle' }
+      : { price: '₹599', originalPrice: '₹799', label: '50 ML', hint: '50ml Full Bottle' };
+
+  const sizeData = product?.sizes?.[sizeKey] || {};
+  const label = sizeData.label || fallback.label;
+  const price = sizeData.price || fallback.price;
+  const originalPrice = sizeData.originalPrice || fallback.originalPrice;
+  const hint = sizeData.hint || fallback.hint;
+  const image = sizeKey === '10ml' ? sizeData.image || product?.bottle10mlImage || bottle10mlImg : product?.image;
+
+  return { price, originalPrice, label, hint, image };
+}
 
 export const CATEGORIES = {
   ALL: 'all',
@@ -20,7 +50,7 @@ export const CATEGORIES = {
   GOURMAND: 'gourmand',
 };
 
-export const allProducts = [
+const baseProducts = [
   {
     id: 1,
     brand: 'KAIRA PERFUMES',
@@ -430,3 +460,12 @@ export const allProducts = [
     highlights: ['35% Pure Perfume Oil', '14+ Hours Long Lasting', 'Crisp Citrus & Incense'],
   },
 ];
+
+export const allProducts = baseProducts.map((product) => ({
+  ...product,
+  bottle10mlImage: bottle10mlImg,
+  sizes: {
+    '10ml': TEN_ML_TIER,
+    ...(product.sizes || {}),
+  },
+}));

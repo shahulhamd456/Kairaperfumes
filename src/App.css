@@ -658,10 +658,9 @@ a.hover-text-primary:hover {
 }
 
 .detail-gallery-thumb img {
-  width: 80%;
-  height: 80%;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 /* Volume Selector */
@@ -6747,17 +6746,19 @@ a.hover-text-primary:hover {
   }
 
   .detail-size-btn {
-    padding: 7px 10px !important;
+    padding: 7px 6px !important;
     border-radius: 4px !important;
-    min-height: 38px !important;
+    min-height: 44px !important;
+    align-items: center !important;
     justify-content: center !important;
+    min-width: 0 !important;
   }
 
   .size-btn-row {
     display: flex !important;
-    flex-direction: row !important;
-    align-items: baseline !important;
-    gap: 5px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1px !important;
   }
 
   .size-volume {

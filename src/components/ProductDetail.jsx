@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Row, Col, Container } from 'react-bootstrap';
 import ProductCard from './ProductCard';
 import Icon from './Icon';
+import { SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
 
 export default function ProductDetail({
   product,
@@ -13,6 +14,7 @@ export default function ProductDetail({
   onProductSelect,
 }) {
   const [selectedSize, setSelectedSize] = useState('50ml');
+  const [previewMode, setPreviewMode] = useState('standard'); // 'standard' | '10ml'
   const [quantity, setQuantity] = useState(1);
   const [activePanel, setActivePanel] = useState('notes');
   const [expandedDesc, setExpandedDesc] = useState(false);
@@ -20,15 +22,25 @@ export default function ProductDetail({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     setSelectedSize('50ml');
+    setPreviewMode('standard');
     setQuantity(1);
     setActivePanel('notes');
     setExpandedDesc(false);
   }, [product]);
 
-  const currentPrice =
-    product.sizes?.[selectedSize]?.price || (selectedSize === '30ml' ? '₹349' : '₹599');
-  const currentOriginalPrice =
-    product.sizes?.[selectedSize]?.originalPrice || (selectedSize === '30ml' ? '₹499' : '₹799');
+  const {
+    price: currentPrice,
+    originalPrice: currentOriginalPrice,
+    hint: currentSizeHint,
+  } = getProductSizeInfo(product, selectedSize);
+
+  const bottle10mlSrc = getProductSizeInfo(product, '10ml').image;
+  const activeStageImage = previewMode === '10ml' ? bottle10mlSrc : product.image;
+
+  const handleSizeSelect = (sz) => {
+    setSelectedSize(sz);
+    setPreviewMode(sz === '10ml' ? '10ml' : 'standard');
+  };
 
   const otherProducts = allProducts.filter((p) => p.id !== product.id);
 
@@ -57,11 +69,41 @@ export default function ProductDetail({
         {/* Left Column: Master Flacon Visual Stage */}
         <Col lg={6}>
           <div className="detail-gallery-main luxury-detail-stage">
-            <img src={product.image} alt={product.title} className="detail-hero-img" />
+            <img
+              src={activeStageImage}
+              alt={`${product.title} ${previewMode === '10ml' ? '10 ML Travel Bottle' : 'Signature Bottle'}`}
+              className="detail-hero-img"
+            />
             <div className="detail-image-badge-pill">
               <Icon name="verified" size={15} style={{ color: '#c59a3f' }} />
-              <span>{product.oilConcentration || '35% Oil Extrait'}</span>
+              <span>
+                {previewMode === '10ml'
+                  ? '10 ML Travel Spray'
+                  : product.oilConcentration || '35% Oil Extrait'}
+              </span>
             </div>
+          </div>
+
+          {/* Clickable Bottle Gallery Switcher (Signature Bottle & 10 ML Bottle) */}
+          <div className="detail-gallery-thumbs justify-content-center mt-2">
+            <button
+              type="button"
+              className={`detail-gallery-thumb p-0 ${previewMode === 'standard' ? 'active' : ''}`}
+              onClick={() => setPreviewMode('standard')}
+              title="View 30 ML / 50 ML Signature Bottle"
+              aria-label="View signature bottle"
+            >
+              <img src={product.image} alt={`${product.title} 50ml bottle`} />
+            </button>
+            <button
+              type="button"
+              className={`detail-gallery-thumb p-0 ${previewMode === '10ml' ? 'active' : ''}`}
+              onClick={() => handleSizeSelect('10ml')}
+              title="View 10 ML Travel Spray Bottle (₹160)"
+              aria-label="View 10ml bottle"
+            >
+              <img src={bottle10mlSrc} alt={`${product.title} 10ml bottle`} />
+            </button>
           </div>
 
           {/* Key Accords Feature Row */}
@@ -139,41 +181,33 @@ export default function ProductDetail({
               )}
             </div>
 
-            {/* Size Selector with clear 30ml / 50ml buttons */}
+            {/* Size Selector with clear 10ml / 30ml / 50ml buttons */}
             <div className="detail-size-section mb-3 mb-md-4">
               <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-2">
                 <span className="label-caps" style={{ color: 'var(--on-surface-variant)' }}>
                   Select Bottle Size
                 </span>
-                <span className="detail-size-guide-hint">
-                  {selectedSize === '30ml' ? '30ml Pocket Bottle' : '50ml Full Bottle'}
-                </span>
+                <span className="detail-size-guide-hint">{currentSizeHint}</span>
               </div>
               <div className="d-flex gap-2 gap-sm-3">
-                <button
-                  type="button"
-                  className={`detail-size-btn ${selectedSize === '30ml' ? 'active' : ''}`}
-                  onClick={() => setSelectedSize('30ml')}
-                >
-                  <div className="size-btn-row">
-                    <span className="size-volume">30 ML</span>
-                    <span className="size-cost">₹349</span>
-                    <span className="size-mrp">MRP ₹499</span>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  className={`detail-size-btn ${selectedSize === '50ml' ? 'active' : ''}`}
-                  onClick={() => setSelectedSize('50ml')}
-                >
-                  <div className="size-btn-row">
-                    <span className="size-volume">50 ML</span>
-                    <span className="size-cost">₹599</span>
-                    <span className="size-mrp">MRP ₹799</span>
-                  </div>
-                  <span className="size-badge-value">Most Popular</span>
-                </button>
+                {SIZE_OPTIONS.map((sz) => {
+                  const info = getProductSizeInfo(product, sz);
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      className={`detail-size-btn ${selectedSize === sz ? 'active' : ''}`}
+                      onClick={() => handleSizeSelect(sz)}
+                    >
+                      <div className="size-btn-row">
+                        <span className="size-volume">{info.label}</span>
+                        <span className="size-cost">{info.price}</span>
+                        <span className="size-mrp">MRP {info.originalPrice}</span>
+                      </div>
+                      {sz === '50ml' && <span className="size-badge-value">Most Popular</span>}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

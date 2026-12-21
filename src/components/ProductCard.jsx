@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
+import { SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
 
 export default function ProductCard({
   product,
@@ -11,8 +12,11 @@ export default function ProductCard({
   const [selectedSize, setSelectedSize] = useState('50ml');
   const [justAdded, setJustAdded] = useState(false);
 
-  const currentPrice = product.sizes?.[selectedSize]?.price || (selectedSize === '30ml' ? '₹349' : '₹599');
-  const currentOriginalPrice = product.sizes?.[selectedSize]?.originalPrice || (selectedSize === '30ml' ? '₹499' : '₹799');
+  const {
+    price: currentPrice,
+    originalPrice: currentOriginalPrice,
+    image: activeImage,
+  } = getProductSizeInfo(product, selectedSize);
 
   const handleAddToCartClick = (e) => {
     e.stopPropagation();
@@ -28,16 +32,13 @@ export default function ProductCard({
     onAddToWishlist(product);
   };
 
-  const size30Label = product.sizes?.['30ml']?.label || '30 ML';
-  const size50Label = product.sizes?.['50ml']?.label || '50 ML';
-
   return (
     <div className="luxury-product-card" onClick={() => onProductSelect(product)}>
       {/* ── Media / Visual Stage ── */}
       <div className="luxury-card-media">
         <img
-          src={product.image}
-          alt={product.title}
+          src={activeImage}
+          alt={`${product.title} ${selectedSize}`}
           className="luxury-card-img"
           loading="lazy"
         />
@@ -94,20 +95,16 @@ export default function ProductCard({
 
         {/* Direct Size Selection Pills (No bulky box, no overflow) */}
         <div className="luxury-size-pills-row" onClick={(e) => e.stopPropagation()}>
-          <button
-            type="button"
-            className={`luxury-size-pill ${selectedSize === '30ml' ? 'active' : ''}`}
-            onClick={() => setSelectedSize('30ml')}
-          >
-            {size30Label}
-          </button>
-          <button
-            type="button"
-            className={`luxury-size-pill ${selectedSize === '50ml' ? 'active' : ''}`}
-            onClick={() => setSelectedSize('50ml')}
-          >
-            {size50Label}
-          </button>
+          {SIZE_OPTIONS.map((sz) => (
+            <button
+              key={sz}
+              type="button"
+              className={`luxury-size-pill ${selectedSize === sz ? 'active' : ''}`}
+              onClick={() => setSelectedSize(sz)}
+            >
+              {getProductSizeInfo(product, sz).label}
+            </button>
+          ))}
         </div>
 
         {/* Add to Cart Button */}

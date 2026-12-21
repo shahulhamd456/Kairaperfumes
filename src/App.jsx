@@ -16,7 +16,7 @@ import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
-import { allProducts } from './data/products';
+import { allProducts, getProductSizeInfo } from './data/products';
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -53,6 +53,7 @@ function App() {
           ...prevCart,
           {
             ...product,
+            image: getProductSizeInfo(product, volume).image,
             quantity,
             selectedVolume: volume,
             price: priceString,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from 'react-bootstrap';
-import { allProducts } from '../data/products';
+import { allProducts, SIZE_OPTIONS, getProductSizeInfo } from '../data/products';
 
 export default function ModernClassics({
   onProductSelect,
@@ -31,7 +31,7 @@ export default function ModernClassics({
   const handleQuickAdd = (e, product) => {
     e.stopPropagation();
     const size = selectedSizes[product.id] || '50ml';
-    const price = product.sizes?.[size]?.price || (size === '30ml' ? '₹349' : '₹599');
+    const { price } = getProductSizeInfo(product, size);
     onAddToCart(product, 1, size, price);
     setAddedId(product.id);
     setTimeout(() => {
@@ -73,9 +73,10 @@ export default function ModernClassics({
         <div className="kaira-human-grid">
           {homeProducts.map((product) => {
             const currentSize = selectedSizes[product.id] || '50ml';
-            const currentPrice =
-              product.sizes?.[currentSize]?.price || (currentSize === '30ml' ? '₹349' : '₹599');
-            const originalPrice = product.sizes?.[currentSize]?.originalPrice;
+            const { price: currentPrice, originalPrice, image: activeImage } = getProductSizeInfo(
+              product,
+              currentSize
+            );
             const isWishlisted = wishlist.some((w) => w.id === product.id);
 
             return (
@@ -92,8 +93,8 @@ export default function ModernClassics({
                   {/* Flacon Image */}
                   <div className="flacon-holder">
                     <img
-                      src={product.image}
-                      alt={product.title}
+                      src={activeImage}
+                      alt={`${product.title} ${currentSize}`}
                       className="flacon-img"
                       loading="lazy"
                     />
@@ -134,20 +135,16 @@ export default function ModernClassics({
 
                   {/* Flacon Size Selector - Dedicated Full-Width Row */}
                   <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      type="button"
-                      className={`kaira-size-pill ${currentSize === '30ml' ? 'active' : ''}`}
-                      onClick={(e) => handleSizeChange(e, product.id, '30ml')}
-                    >
-                      30 ML
-                    </button>
-                    <button
-                      type="button"
-                      className={`kaira-size-pill ${currentSize === '50ml' ? 'active' : ''}`}
-                      onClick={(e) => handleSizeChange(e, product.id, '50ml')}
-                    >
-                      50 ML
-                    </button>
+                    {SIZE_OPTIONS.map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        className={`kaira-size-pill ${currentSize === sz ? 'active' : ''}`}
+                        onClick={(e) => handleSizeChange(e, product.id, sz)}
+                      >
+                        {getProductSizeInfo(product, sz).label}
+                      </button>
+                    ))}
                   </div>
 
                   {/* Add to Cart */}

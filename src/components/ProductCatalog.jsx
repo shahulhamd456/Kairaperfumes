@@ -97,6 +97,10 @@ export default function ProductCatalog({
             <div className="campaign-perks-list mb-4">
               <div className="campaign-perk-item">
                 <Icon name="verified" size={18} className="perk-icon" />
+                <span><strong>10 ML (₹160)</strong> — Slim travel spray bottle</span>
+              </div>
+              <div className="campaign-perk-item">
+                <Icon name="verified" size={18} className="perk-icon" />
                 <span><strong>30 ML (₹349)</strong> — Portable travel luxury</span>
               </div>
               <div className="campaign-perk-item">

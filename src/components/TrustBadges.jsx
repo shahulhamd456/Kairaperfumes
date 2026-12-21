@@ -17,7 +17,7 @@ export default function TrustBadges() {
     {
       icon: 'savings',
       title: 'Unrivaled Luxury Value',
-      desc: '30 ML for ₹349 • 50 ML for ₹599. Accessible haute perfumery.',
+      desc: '10 ML for ₹160 • 30 ML for ₹349 • 50 ML for ₹599. Accessible haute perfumery.',
     },
     {
       icon: 'eco',

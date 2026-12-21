@@ -173,7 +173,7 @@ Please confirm my order and share payment instructions. Thank you!`;
                     Your shopping cart is empty.
                   </p>
                   <p className="small text-muted text-center">
-                    Discover our signature extraits starting from ₹349 for 30ml and ₹599 for 50ml.
+                    Discover our signature extraits starting from ₹160 for 10ml, ₹349 for 30ml, and ₹599 for 50ml.
                   </p>
                 </div>
               ) : (
@@ -197,7 +197,11 @@ Please confirm my order and share payment instructions. Thank you!`;
                           {item.selectedVolume}
                         </span>
                         <span className="text-muted" style={{ fontSize: '10px' }}>
-                          {item.selectedVolume === '30ml' ? 'Pocket Luxury' : 'Full Sized'}
+                          {item.selectedVolume === '10ml'
+                            ? 'Travel Spray Bottle'
+                            : item.selectedVolume === '30ml'
+                            ? 'Pocket Luxury'
+                            : 'Full Sized'}
                         </span>
                       </div>
 
