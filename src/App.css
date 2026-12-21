@@ -7063,13 +7063,22 @@ main>.container-fluid {
   border-color: #181716;
 }
 
+.kaira-filter-carousel-shell {
+  width: 100%;
+}
+
+.kaira-filter-track-relative {
+  position: relative;
+  width: 100%;
+}
+
 .kaira-products-filter-track-wrap {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 4px 0 10px;
+  padding: 4px 0;
 }
 
 .kaira-products-filter-track-wrap::-webkit-scrollbar {
@@ -7077,18 +7086,110 @@ main>.container-fluid {
 }
 
 .kaira-products-filter-track {
-  display: inline-flex;
-  min-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px;
+  max-width: 1120px;
+  margin: 0 auto;
   padding: 4px 16px;
   box-sizing: border-box;
 }
 
 @media (max-width: 991.98px) {
+  .kaira-products-filter-track-wrap {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .kaira-products-filter-track-wrap.has-right-fade:not(.has-left-fade) {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 44px), transparent 100%);
+  }
+
+  .kaira-products-filter-track-wrap.has-left-fade:not(.has-right-fade) {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 100%);
+  }
+
+  .kaira-products-filter-track-wrap.has-left-fade.has-right-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
+  }
+
   .kaira-products-filter-track {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    min-width: 100%;
+    max-width: none;
     justify-content: flex-start;
+    padding: 4px 38px 4px 12px;
+  }
+}
+
+.kaira-filter-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #ded6c9;
+  background: rgba(255, 255, 255, 0.96);
+  color: #181716;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 3px 10px rgba(24, 23, 22, 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.kaira-filter-scroll-btn:hover {
+  background: #181716;
+  color: #ffffff;
+  border-color: #181716;
+}
+
+.kaira-filter-scroll-btn.prev {
+  left: 2px;
+}
+
+.kaira-filter-scroll-btn.next {
+  right: 2px;
+}
+
+.kaira-filter-swipe-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-family: var(--velora-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b7b70;
+  transition: opacity 0.35s ease;
+}
+
+.kaira-filter-swipe-hint.faded {
+  opacity: 0.45;
+}
+
+.kaira-filter-swipe-hint svg {
+  animation: kairaNudgeRight 1.4s ease-in-out infinite;
+}
+
+@keyframes kairaNudgeRight {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
   }
 }
 
