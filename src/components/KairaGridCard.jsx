@@ -112,26 +112,35 @@ export default function KairaGridCard({
           )}
         </div>
 
-        {/* Size Selector Pills */}
-        <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
-          {availableSizes.map((sz) => (
-            <button
-              key={sz}
-              type="button"
-              className={`kaira-size-pill ${selectedSize === sz ? 'active' : ''}`}
-              onClick={(e) => handleSizeClick(e, sz)}
-            >
-              {getProductSizeInfo(product, sz).label}
-            </button>
-          ))}
+        {/* Size / Edition Indicator */}
+        <div
+          className="kaira-card-sizes-row"
+          onClick={availableSizes.length > 1 ? (e) => e.stopPropagation() : undefined}
+        >
+          {availableSizes.length > 1 ? (
+            availableSizes.map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                className={`kaira-size-pill ${selectedSize === sz ? 'active' : ''}`}
+                onClick={(e) => handleSizeClick(e, sz)}
+              >
+                {getProductSizeInfo(product, sz).label}
+              </button>
+            ))
+          ) : (
+            <span className="kaira-single-edition-tag">
+              {getProductSizeInfo(product, availableSizes[0]).label}
+            </span>
+          )}
         </div>
 
-        {/* Add to Cart */}
+        {/* Buy Now CTA (Adds to cart & opens quick checkout drawer) */}
         <button
           type="button"
           className={`add-bag-btn ${added ? 'added' : ''}`}
           onClick={handleAddClick}
-          aria-label={`Add ${product.title} to cart`}
+          aria-label={`Buy ${product.title} now`}
         >
           {added ? (
             <>
@@ -167,7 +176,7 @@ export default function KairaGridCard({
                 <circle cx="20" cy="21" r="1" />
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
               </svg>
-              <span>ADD TO CART</span>
+              <span>BUY NOW</span>
             </>
           )}
         </button>
