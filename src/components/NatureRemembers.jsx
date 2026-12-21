@@ -9,6 +9,16 @@ export default function NatureRemembers({ onProductSelect }) {
   const activeProduct =
     perfumeProducts.find((p) => p.id === activeFragranceId) || perfumeProducts[0];
 
+  const activeIndex = Math.max(
+    0,
+    perfumeProducts.findIndex((p) => p.id === activeProduct.id)
+  );
+
+  const stepFragrance = (delta) => {
+    const nextIdx = (activeIndex + delta + perfumeProducts.length) % perfumeProducts.length;
+    setActiveFragranceId(perfumeProducts[nextIdx].id);
+  };
+
   return (
     <section className="kaira-notes-section" id="nature-remembers">
       <Container fluid className="px-lg-5 px-3">
@@ -26,8 +36,8 @@ export default function NatureRemembers({ onProductSelect }) {
           </div>
         </div>
 
-        {/* Fragrance Switcher Tabs: Horizontal Scrollable Track on Mobile, Centered on Desktop */}
-        <div className="kaira-notes-tab-track-wrap mb-4 mb-lg-5">
+        {/* Desktop Wrap Pill Tabs (>= 992px): all 16 perfumes visible without horizontal scrolling */}
+        <div className="d-none d-lg-block mb-5">
           <div className="kaira-notes-tab-track">
             {perfumeProducts.map((p) => {
               const isActive = activeFragranceId === p.id;
@@ -45,6 +55,51 @@ export default function NatureRemembers({ onProductSelect }) {
               );
             })}
           </div>
+        </div>
+
+        {/* Mobile Effortless 1-Tap Switcher (< 992px): Prev / Instant Dropdown / Next */}
+        <div className="d-lg-none mb-4">
+          <div className="kaira-mobile-scent-bar">
+            <button
+              type="button"
+              className="kaira-scent-step-btn"
+              onClick={() => stepFragrance(-1)}
+              aria-label="Previous fragrance"
+            >
+              <Icon name="chevron_left" size={18} />
+            </button>
+
+            <div className="kaira-scent-select-wrap">
+              <span className="kaira-scent-count">
+                {activeIndex + 1} / {perfumeProducts.length}
+              </span>
+              <select
+                className="kaira-scent-select"
+                value={activeProduct.id}
+                onChange={(e) => setActiveFragranceId(Number(e.target.value))}
+                aria-label="Choose perfume to view notes"
+              >
+                {perfumeProducts.map((p, idx) => (
+                  <option key={p.id} value={p.id}>
+                    {idx + 1}. {p.title}
+                  </option>
+                ))}
+              </select>
+              <span className="kaira-scent-select-arrow" aria-hidden="true">
+                <Icon name="expand_more" size={16} />
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className="kaira-scent-step-btn"
+              onClick={() => stepFragrance(1)}
+              aria-label="Next fragrance"
+            >
+              <Icon name="chevron_right" size={18} />
+            </button>
+          </div>
+          <p className="kaira-scent-bar-hint">Tap scent name to jump directly, or use arrows</p>
         </div>
 
         {/* Desktop 3-Column Layout */}

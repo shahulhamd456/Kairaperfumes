@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Container } from 'react-bootstrap';
 import { allProducts, CATEGORIES } from '../data/products';
 import KairaGridCard from './KairaGridCard';
@@ -9,36 +9,6 @@ export default function ProductsPage({
   onBackToHome,
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
-  const trackRef = useRef(null);
-  const [scrollState, setScrollState] = useState({
-    canScrollLeft: false,
-    canScrollRight: false,
-    hasInteracted: false,
-  });
-
-  const updateScrollCue = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const canLeft = el.scrollLeft > 4;
-    const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
-    setScrollState((prev) => ({
-      canScrollLeft: canLeft,
-      canScrollRight: canRight,
-      hasInteracted: prev.hasInteracted || el.scrollLeft > 14,
-    }));
-  }, []);
-
-  useEffect(() => {
-    updateScrollCue();
-    window.addEventListener('resize', updateScrollCue);
-    return () => window.removeEventListener('resize', updateScrollCue);
-  }, [updateScrollCue]);
-
-  const scrollTrackBy = (delta) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
-  };
 
   const countByCat = (cat) =>
     allProducts.filter((p) => p.category === cat || p.secondaryCategory === cat).length;
@@ -109,79 +79,26 @@ export default function ProductsPage({
           </div>
         </div>
 
-        {/* Category Filter Pills Track */}
+        {/* Category Filter Pills (Wrapped cleanly on desktop and mobile — zero horizontal swiping) */}
         <div className="kaira-filter-carousel-shell mb-4 mb-lg-5">
-          <div className="kaira-filter-track-relative">
-            <div
-              className={`kaira-products-filter-track-wrap ${
-                scrollState.canScrollLeft ? 'has-left-fade' : ''
-              } ${scrollState.canScrollRight ? 'has-right-fade' : ''}`}
-              ref={trackRef}
-              onScroll={updateScrollCue}
-            >
-              <div className="kaira-products-filter-track">
-                {categories.map((cat) => {
-                  const isActive = activeCategory === cat.value;
-                  return (
-                    <button
-                      key={cat.value}
-                      type="button"
-                      className={`kaira-notes-pill-tab ${isActive ? 'active' : ''}`}
-                      onClick={(e) => {
-                        setActiveCategory(cat.value);
-                        e.currentTarget.scrollIntoView({
-                          behavior: 'smooth',
-                          inline: 'center',
-                          block: 'nearest',
-                        });
-                      }}
-                    >
-                      <span className="tab-dot" />
-                      <span className="tab-text">
-                        {cat.label} ({cat.count})
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {scrollState.canScrollLeft && (
-              <button
-                type="button"
-                className="kaira-filter-scroll-btn prev"
-                onClick={() => scrollTrackBy(-180)}
-                aria-label="Scroll categories left"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-            )}
-
-            {scrollState.canScrollRight && (
-              <button
-                type="button"
-                className="kaira-filter-scroll-btn next"
-                onClick={() => scrollTrackBy(180)}
-                aria-label="Scroll categories right"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            )}
+          <div className="kaira-products-filter-track">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.value;
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  className={`kaira-notes-pill-tab ${isActive ? 'active' : ''}`}
+                  onClick={() => setActiveCategory(cat.value)}
+                >
+                  <span className="tab-dot" />
+                  <span className="tab-text">
+                    {cat.label} ({cat.count})
+                  </span>
+                </button>
+              );
+            })}
           </div>
-
-          {(scrollState.canScrollLeft || scrollState.canScrollRight) && (
-            <div className={`kaira-filter-swipe-hint ${scrollState.hasInteracted ? 'faded' : ''}`}>
-              <span>Swipe sideways for more categories</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
-              </svg>
-            </div>
-          )}
         </div>
 
         {/* Product Count & Active Status */}

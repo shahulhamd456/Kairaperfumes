@@ -62,6 +62,18 @@ export default function Icon({ name, size, className = '', style = {}, filled = 
           <polyline points="6 9 12 15 18 9" />
         </svg>
       );
+    case 'chevron_left':
+      return (
+        <svg {...svgProps}>
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      );
+    case 'chevron_right':
+      return (
+        <svg {...svgProps}>
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      );
     case 'arrow_back':
       return (
         <svg {...svgProps}>
