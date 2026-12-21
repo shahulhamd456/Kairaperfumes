@@ -3481,26 +3481,6 @@ a.hover-text-primary:hover {
   color: #ffffff;
 }
 
-.kaira-single-edition-tag,
-.luxury-single-edition-tag {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #f6f2eb;
-  border: 1px solid #e2dad0;
-  color: #5c564f;
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 8px;
-  border-radius: 2px;
-  white-space: nowrap;
-  user-select: none;
-}
-
 /* Mobile See More Creations Button */
 .kaira-see-more-btn {
   display: inline-flex;

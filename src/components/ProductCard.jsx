@@ -91,13 +91,10 @@ export default function ProductCard({
           )}
         </div>
 
-        {/* Size / Edition Indicator */}
-        <div
-          className="luxury-size-pills-row"
-          onClick={availableSizes.length > 1 ? (e) => e.stopPropagation() : undefined}
-        >
-          {availableSizes.length > 1 ? (
-            availableSizes.map((sz) => (
+        {/* Direct Size Selection Pills (only shown for multi-size perfumes) */}
+        {availableSizes.length > 1 && (
+          <div className="luxury-size-pills-row" onClick={(e) => e.stopPropagation()}>
+            {availableSizes.map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -106,13 +103,9 @@ export default function ProductCard({
               >
                 {getProductSizeInfo(product, sz).label}
               </button>
-            ))
-          ) : (
-            <span className="luxury-single-edition-tag">
-              {getProductSizeInfo(product, availableSizes[0]).label}
-            </span>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Buy Now Button (Adds to cart & opens drawer) */}
         <button

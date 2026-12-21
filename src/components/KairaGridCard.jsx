@@ -112,13 +112,10 @@ export default function KairaGridCard({
           )}
         </div>
 
-        {/* Size / Edition Indicator */}
-        <div
-          className="kaira-card-sizes-row"
-          onClick={availableSizes.length > 1 ? (e) => e.stopPropagation() : undefined}
-        >
-          {availableSizes.length > 1 ? (
-            availableSizes.map((sz) => (
+        {/* Size Selector Pills (only shown for multi-size perfumes) */}
+        {availableSizes.length > 1 && (
+          <div className="kaira-card-sizes-row" onClick={(e) => e.stopPropagation()}>
+            {availableSizes.map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -127,13 +124,9 @@ export default function KairaGridCard({
               >
                 {getProductSizeInfo(product, sz).label}
               </button>
-            ))
-          ) : (
-            <span className="kaira-single-edition-tag">
-              {getProductSizeInfo(product, availableSizes[0]).label}
-            </span>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Buy Now CTA (Adds to cart & opens quick checkout drawer) */}
         <button

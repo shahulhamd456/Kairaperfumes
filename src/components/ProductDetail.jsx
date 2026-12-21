@@ -235,51 +235,39 @@ export default function ProductDetail({
               )}
             </div>
 
-            {/* Size Selector */}
-            <div className="detail-size-section mb-3 mb-md-4">
-              <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-2">
-                <span className="label-caps" style={{ color: 'var(--on-surface-variant)' }}>
-                  {product.isBurner
-                    ? 'Burner Edition'
-                    : product.isBakhoorItem
-                    ? 'Bakhoor Edition'
-                    : product.isSignatureExclusive
-                    ? 'Signature Edition'
-                    : 'Select Bottle Size'}
-                </span>
-                <span className="detail-size-guide-hint">{currentSizeHint}</span>
+            {/* Size Selector (only shown for multi-size perfumes) */}
+            {getProductAvailableSizes(product).length > 1 && (
+              <div className="detail-size-section mb-3 mb-md-4">
+                <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-2">
+                  <span className="label-caps" style={{ color: 'var(--on-surface-variant)' }}>
+                    Select Bottle Size
+                  </span>
+                  <span className="detail-size-guide-hint">{currentSizeHint}</span>
+                </div>
+                <div className="d-flex gap-2 gap-sm-3">
+                  {getProductAvailableSizes(product).map((sz) => {
+                    const info = getProductSizeInfo(product, sz);
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        className={`detail-size-btn ${selectedSize === sz ? 'active' : ''}`}
+                        onClick={() => handleSizeSelect(sz)}
+                      >
+                        <div className="size-btn-row">
+                          <span className="size-volume">{info.label}</span>
+                          <span className="size-cost">{info.price}</span>
+                          <span className="size-mrp">MRP {info.originalPrice}</span>
+                        </div>
+                        {sz === '50ml' && (
+                          <span className="size-badge-value">Most Popular</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="d-flex gap-2 gap-sm-3">
-                {getProductAvailableSizes(product).map((sz) => {
-                  const info = getProductSizeInfo(product, sz);
-                  return (
-                    <button
-                      key={sz}
-                      type="button"
-                      className={`detail-size-btn ${selectedSize === sz ? 'active' : ''}`}
-                      onClick={() => handleSizeSelect(sz)}
-                    >
-                      <div className="size-btn-row">
-                        <span className="size-volume">{info.label}</span>
-                        <span className="size-cost">{info.price}</span>
-                        <span className="size-mrp">MRP {info.originalPrice}</span>
-                      </div>
-                      {!product.isSignatureExclusive && !product.isBakhoorItem && sz === '50ml' && (
-                        <span className="size-badge-value">Most Popular</span>
-                      )}
-                      {product.isSignatureExclusive && (
-                        <span className="size-badge-value">Signature Exclusive</span>
-                      )}
-                      {product.isBakhoorItem && (
-                        <span className="size-badge-value">
-                          {product.isBurner ? 'Single Burner' : 'Oud Bakhoor'}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            )}
 
             {/* Quantity Selector & Add to Bag */}
             <div className="d-flex gap-2 gap-sm-3 align-items-center mb-3 mb-md-4 pt-1 pt-md-2">
