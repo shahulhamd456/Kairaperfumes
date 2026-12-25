@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container } from 'react-bootstrap';
 import { allProducts, CATEGORIES } from '../data/products';
 import KairaGridCard from './KairaGridCard';
 
 export default function ProductsPage({
+  initialCategory = 'all',
   onProductSelect,
   onAddToCart,
   onBackToHome,
 }) {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState(initialCategory || 'all');
+
+  useEffect(() => {
+    setActiveCategory(initialCategory || 'all');
+  }, [initialCategory]);
 
   const countByCat = (cat) =>
     allProducts.filter((p) => p.category === cat || p.secondaryCategory === cat).length;
@@ -16,6 +21,7 @@ export default function ProductsPage({
   const categories = [
     { label: 'All Products', value: 'all', count: allProducts.length },
     { label: 'Signature Exclusives', value: CATEGORIES.SIGNATURE, count: countByCat(CATEGORIES.SIGNATURE) },
+    { label: 'Attar Oils', value: CATEGORIES.ATTAR, count: countByCat(CATEGORIES.ATTAR) },
     { label: 'Bakhoor & Burners', value: CATEGORIES.BAKHOOR, count: countByCat(CATEGORIES.BAKHOOR) },
     { label: 'Floral & Rose', value: CATEGORIES.FLORAL, count: countByCat(CATEGORIES.FLORAL) },
     { label: 'Warm & Oriental', value: CATEGORIES.ORIENTAL, count: countByCat(CATEGORIES.ORIENTAL) },
@@ -68,9 +74,9 @@ export default function ProductsPage({
         {/* Page Hero Header */}
         <div className="kaira-products-page-header text-center mb-5">
           <span className="kaira-editorial-label">✦ KAIRA CURATED COLLECTION ✦</span>
-          <h1 className="kaira-editorial-heading mb-2">Perfumes, Bakhoor & Burners</h1>
-          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '680px' }}>
-            Explore our KAIRA Signature Exclusives, our 35% pure oil perfume collection (10 ML, 30 ML & 50 ML), plus authentic Oud Bakhoor and handcrafted Mabkhara burners.
+          <h1 className="kaira-editorial-heading mb-2">Perfumes, Attars &amp; Bakhoor</h1>
+          <p className="kaira-editorial-subheading mx-auto" style={{ maxWidth: '700px' }}>
+            Explore KAIRA Signature Exclusives, 35% pure oil spray perfumes (10 ML, 30 ML &amp; 50 ML), alcohol-free Attar oils (3 ML, 6 ML &amp; 12 ML), plus Bakhoor and Mabkhara burners.
           </p>
           <div className="kaira-signature-divider mt-2 mb-4">
             <span className="divider-line" />
@@ -126,7 +132,15 @@ export default function ProductsPage({
               onProductSelect={onProductSelect}
               onAddToCart={onAddToCart}
               showQuickViewIcon
-              brandLabel={product.isBakhoorItem ? product.brand : 'KAIRA PERFUMES'}
+              brandLabel={
+                product.isCostlyAttar
+                  ? 'KAIRA ROYAL ATTAR'
+                  : product.isAttar
+                  ? 'KAIRA ATTARS'
+                  : product.isBakhoorItem
+                  ? product.brand
+                  : 'KAIRA PERFUMES'
+              }
               showDiscount
             />
           ))}

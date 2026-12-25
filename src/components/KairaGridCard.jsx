@@ -87,7 +87,9 @@ export default function KairaGridCard({
         <div className="d-flex justify-content-between align-items-baseline mb-1">
           <span className="brand-tag">{brandLabel}</span>
           <span className="category-tag">
-            {(product.isBurner
+            {(product.isAttar
+              ? 'ATTAR OIL'
+              : product.isBurner
               ? 'BURNER'
               : product.isBakhoorItem
               ? 'BAKHOOR'

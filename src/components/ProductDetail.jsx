@@ -13,15 +13,19 @@ export default function ProductDetail({
   allProducts,
   onProductSelect,
 }) {
-  const [selectedSize, setSelectedSize] = useState('50ml');
+  const initialSizes = getProductAvailableSizes(product);
+  const defaultSize = initialSizes[initialSizes.length - 1] || '50ml';
+
+  const [selectedSize, setSelectedSize] = useState(defaultSize);
   const [previewMode, setPreviewMode] = useState('standard'); // 'standard' | '10ml'
   const [quantity, setQuantity] = useState(1);
   const [activePanel, setActivePanel] = useState('notes');
   const [expandedDesc, setExpandedDesc] = useState(false);
 
   useEffect(() => {
+    const sizes = getProductAvailableSizes(product);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setSelectedSize('50ml');
+    setSelectedSize(sizes[sizes.length - 1] || '50ml');
     setPreviewMode('standard');
     setQuantity(1);
     setActivePanel('notes');
@@ -32,10 +36,11 @@ export default function ProductDetail({
     price: currentPrice,
     originalPrice: currentOriginalPrice,
     hint: currentSizeHint,
+    image: currentSizeImage,
   } = getProductSizeInfo(product, selectedSize);
 
   const bottle10mlSrc = getProductSizeInfo(product, '10ml').image;
-  const activeStageImage = previewMode === '10ml' ? bottle10mlSrc : product.image;
+  const activeStageImage = previewMode === '10ml' ? bottle10mlSrc : currentSizeImage || product.image;
 
   const handleSizeSelect = (sz) => {
     setSelectedSize(sz);
@@ -71,7 +76,7 @@ export default function ProductDetail({
           <div className={`detail-gallery-main luxury-detail-stage ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}>
             <img
               src={activeStageImage}
-              alt={`${product.title} ${previewMode === '10ml' ? '10 ML Travel Bottle' : ''}`}
+              alt={`${product.title} ${selectedSize}`}
               className={`detail-hero-img ${product.hasSimpleBg ? 'is-scene-bg' : ''}`}
             />
             <div className="detail-image-badge-pill">
@@ -84,8 +89,28 @@ export default function ProductDetail({
             </div>
           </div>
 
-          {/* Clickable Bottle Gallery Switcher (for multi-size standard perfumes) */}
-          {!product.isSignatureExclusive && !product.isBakhoorItem && (
+          {/* Clickable Bottle Gallery Switcher (Standard Perfumes: 30/50ml + 10ml; Regular Attars: 3ml/6ml/12ml) */}
+          {product.isAttar && !product.isCostlyAttar && (
+            <div className="detail-gallery-thumbs justify-content-center mt-2">
+              {getProductAvailableSizes(product).map((sz) => {
+                const szInfo = getProductSizeInfo(product, sz);
+                return (
+                  <button
+                    key={sz}
+                    type="button"
+                    className={`detail-gallery-thumb p-0 ${selectedSize === sz ? 'active' : ''}`}
+                    onClick={() => handleSizeSelect(sz)}
+                    title={`View ${szInfo.label} Attar Bottle (${szInfo.price})`}
+                    aria-label={`View ${szInfo.label} bottle`}
+                  >
+                    <img src={szInfo.image} alt={`${product.title} ${szInfo.label} attar bottle`} />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {!product.isSignatureExclusive && !product.isBakhoorItem && !product.isAttar && (
             <div className="detail-gallery-thumbs justify-content-center mt-2">
               <button
                 type="button"
@@ -155,6 +180,30 @@ export default function ProductDetail({
                   <div>
                     <strong>Majlis & Home</strong>
                     <small>Long Lingering</small>
+                  </div>
+                </div>
+              </>
+            ) : product.isAttar ? (
+              <>
+                <div className="accord-chip">
+                  <Icon name="water_drop" size={20} />
+                  <div>
+                    <strong>100% Pure Oil</strong>
+                    <small>Alcohol-Free Attar</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="timer" size={20} />
+                  <div>
+                    <strong>All-Day Skin</strong>
+                    <small>Rich Attar Stay</small>
+                  </div>
+                </div>
+                <div className="accord-chip">
+                  <Icon name="verified" size={20} />
+                  <div>
+                    <strong>Crystal Sizes</strong>
+                    <small>3 ML • 6 ML • 12 ML</small>
                   </div>
                 </div>
               </>
@@ -392,7 +441,31 @@ export default function ProductDetail({
 
             {/* Accordions */}
             <div className="detail-accordion">
-              {(product.isBakhoorItem
+              {(product.isAttar
+                ? [
+                    {
+                      id: 'craftsmanship',
+                      title: product.isCostlyAttar
+                        ? 'Pure Aged Cambodian Oud Craftsmanship'
+                        : 'Alcohol-Free Concentrated Oil Formula',
+                      content: product.isCostlyAttar
+                        ? 'Rare, thick aged agarwood oil cherished for its sweet, resinous woody warmth and remarkable skin adherence — 100% alcohol-free and packaged in heirloom crystal glass.'
+                        : 'Zero alcohol formulation made purely from fine concentrated fragrance oils in crystal roll-on / dip bottles (3 ML, 6 ML, and 12 ML) gentle on skin and ideal for prayer or daily wear.',
+                    },
+                    {
+                      id: 'application',
+                      title: 'How to Apply Pure Attar Oil',
+                      content:
+                        'Apply a small drop gently to clean pulse points: wrists, behind the ears, neck, or clothing edge. Warm body heat gradually releases the oil over 12+ hours without evaporation sting.',
+                    },
+                    {
+                      id: 'shipping',
+                      title: 'Fast Dispatch & Safe Transit Guarantee',
+                      content:
+                        'Each crystal attar bottle is carefully cushioned in leak-safe protective packaging for fast tracked shipping across India.',
+                    },
+                  ]
+                : product.isBakhoorItem
                 ? [
                     {
                       id: 'craftsmanship',

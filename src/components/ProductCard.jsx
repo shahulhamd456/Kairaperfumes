@@ -71,10 +71,17 @@ export default function ProductCard({
         {/* Brand & Category Tag (Single clean line) */}
         <div className="luxury-card-meta">
           <span className="luxury-meta-brand">
-            {product.isBakhoorItem ? product.brand : 'KAIRA'}
+            {product.isAttar || product.isBakhoorItem ? product.brand : 'KAIRA'}
           </span>
           <span className="luxury-meta-category">
-            {(product.isBurner ? 'BURNER' : product.isBakhoorItem ? 'BAKHOOR' : product.category || 'EXTRAIT').toUpperCase()}
+            {(product.isAttar
+              ? 'ATTAR OIL'
+              : product.isBurner
+              ? 'BURNER'
+              : product.isBakhoorItem
+              ? 'BAKHOOR'
+              : product.category || 'EXTRAIT'
+            ).toUpperCase()}
           </span>
         </div>
 

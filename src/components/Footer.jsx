@@ -200,6 +200,27 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Minimal One-Line Developer Watermark */}
+        <p className="kaira-dev-watermark">
+          Designed &amp; Developed by Shahul Hameed{' '}
+          <span aria-hidden="true">·</span>{' '}
+          <a
+            href="https://wa.me/919744566541"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>{' '}
+          <span aria-hidden="true">·</span>{' '}
+          <a
+            href="https://www.instagram.com/shahull__/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+        </p>
       </Container>
     </footer>
   );

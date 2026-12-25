@@ -203,7 +203,15 @@ Please confirm my order and share payment instructions. Thank you!`;
                             : item.selectedVolume}
                         </span>
                         <span className="text-muted" style={{ fontSize: '10px' }}>
-                          {item.isBurner
+                          {item.isAttar
+                            ? item.isCostlyAttar
+                              ? 'Pure Aged Cambodian Oud Attar'
+                              : item.selectedVolume === '3ml'
+                              ? '3ml Gold-Cap Attar Oil'
+                              : item.selectedVolume === '6ml'
+                              ? '6ml Motif Crystal Attar Oil'
+                              : '12ml Dome Crystal Attar Oil'
+                            : item.isBurner
                             ? 'Bakhoor Burner (Mabkhara)'
                             : item.isBakhoorItem
                             ? 'KAIRA Oud Bakhoor'

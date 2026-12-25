@@ -74,7 +74,7 @@ export default function Header({
       <nav className={`kaira-ref-navbar ${scrolled ? 'scrolled' : ''}`}>
         <Container fluid className="px-lg-5 px-3">
           <div className="kaira-ref-navbar-grid">
-            
+
             {/* Left Navigation */}
             <div className="kaira-nav-left d-none d-lg-flex align-items-center gap-4">
               <a
@@ -158,7 +158,7 @@ export default function Header({
                   {searchOpen && (
                     <input
                       type="text"
-                      placeholder="Search perfumes, bakhoor & burners..."
+                      placeholder="Search perfumes, attars & bakhoor..."
                       value={searchQuery}
                       onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
                       className="kaira-header-search-input"

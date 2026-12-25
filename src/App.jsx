@@ -6,6 +6,7 @@ import SignatureCollections from './components/SignatureCollections';
 import ScentFamilies from './components/ScentFamilies';
 import ModernClassics from './components/ModernClassics';
 import SignatureExclusives from './components/SignatureExclusives';
+import AttarCollection from './components/AttarCollection';
 import BakhoorCollection from './components/BakhoorCollection';
 import NatureRemembers from './components/NatureRemembers';
 import StoriesInScent from './components/StoriesInScent';
@@ -18,12 +19,13 @@ import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import Footer from './components/Footer';
 import Icon from './components/Icon';
-import { allProducts, getProductSizeInfo } from './data/products';
+import { allProducts, CATEGORIES, getProductSizeInfo } from './data/products';
 
 function App() {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'products' | 'detail'
+  const [productsCategory, setProductsCategory] = useState('all');
   const [previousView, setPreviousView] = useState('home');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -130,8 +132,9 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Navigate to dedicated Products page
-  const handleNavigateToProducts = () => {
+  // Navigate to dedicated Products page (optionally pre-selecting a category tab)
+  const handleNavigateToProducts = (cat = 'all') => {
+    setProductsCategory(typeof cat === 'string' ? cat : 'all');
     setCurrentView('products');
     setSelectedProduct(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -209,11 +212,18 @@ function App() {
               onSeeAll={handleNavigateToProducts}
             />
 
-            {/* 6. Bakhoor & Burners Showcase */}
+            {/* 6. Alcohol-Free Attar Oils */}
+            <AttarCollection
+              onProductSelect={handleProductSelect}
+              onAddToCart={handleAddToCart}
+              onSeeAll={() => handleNavigateToProducts(CATEGORIES.ATTAR)}
+            />
+
+            {/* 7. Bakhoor & Burners Showcase */}
             <BakhoorCollection
               onProductSelect={handleProductSelect}
               onAddToCart={handleAddToCart}
-              onSeeAll={handleNavigateToProducts}
+              onSeeAll={() => handleNavigateToProducts(CATEGORIES.BAKHOOR)}
             />
 
             {/* 5. Notes Breakdown */}
@@ -232,6 +242,7 @@ function App() {
 
         {currentView === 'products' && (
           <ProductsPage
+            initialCategory={productsCategory}
             onProductSelect={handleProductSelect}
             onAddToCart={handleAddToCart}
             onAddToWishlist={handleAddToWishlist}
