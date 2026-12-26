@@ -77,10 +77,10 @@ export default function ProductCard({
             {(product.isAttar
               ? 'ATTAR OIL'
               : product.isBurner
-              ? 'BURNER'
-              : product.isBakhoorItem
-              ? 'BAKHOOR'
-              : product.category || 'EXTRAIT'
+                ? 'BURNER'
+                : product.isBakhoorItem
+                  ? 'BAKHOOR'
+                  : product.category || 'EXTRAIT'
             ).toUpperCase()}
           </span>
         </div>

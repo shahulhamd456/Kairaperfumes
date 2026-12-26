@@ -154,11 +154,11 @@ function App() {
   // Filter search results
   const searchResults = searchQuery.trim()
     ? allProducts.filter(
-        (p) =>
-          p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (p.notes && p.notes.toLowerCase().includes(searchQuery.toLowerCase()))
-      )
+      (p) =>
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (p.notes && p.notes.toLowerCase().includes(searchQuery.toLowerCase()))
+    )
     : [];
 
   const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);

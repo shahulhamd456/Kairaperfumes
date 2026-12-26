@@ -370,8 +370,8 @@ export default function ProductDetail({
                   {product.isBurner
                     ? 'Craftsmanship & Features'
                     : product.isBakhoorItem
-                    ? 'Bakhoor Aroma Profile'
-                    : 'Fragrance Notes Breakdown'}
+                      ? 'Bakhoor Aroma Profile'
+                      : 'Fragrance Notes Breakdown'}
                 </h4>
               </div>
 
@@ -443,30 +443,30 @@ export default function ProductDetail({
             <div className="detail-accordion">
               {(product.isAttar
                 ? [
-                    {
-                      id: 'craftsmanship',
-                      title: product.isCostlyAttar
-                        ? 'Pure Aged Cambodian Oud Craftsmanship'
-                        : 'Alcohol-Free Concentrated Oil Formula',
-                      content: product.isCostlyAttar
-                        ? 'Rare, thick aged agarwood oil cherished for its sweet, resinous woody warmth and remarkable skin adherence — 100% alcohol-free and packaged in heirloom crystal glass.'
-                        : 'Zero alcohol formulation made purely from fine concentrated fragrance oils in crystal roll-on / dip bottles (3 ML, 6 ML, and 12 ML) gentle on skin and ideal for prayer or daily wear.',
-                    },
-                    {
-                      id: 'application',
-                      title: 'How to Apply Pure Attar Oil',
-                      content:
-                        'Apply a small drop gently to clean pulse points: wrists, behind the ears, neck, or clothing edge. Warm body heat gradually releases the oil over 12+ hours without evaporation sting.',
-                    },
-                    {
-                      id: 'shipping',
-                      title: 'Fast Dispatch & Safe Transit Guarantee',
-                      content:
-                        'Each crystal attar bottle is carefully cushioned in leak-safe protective packaging for fast tracked shipping across India.',
-                    },
-                  ]
+                  {
+                    id: 'craftsmanship',
+                    title: product.isCostlyAttar
+                      ? 'Pure Aged Cambodian Oud Craftsmanship'
+                      : 'Alcohol-Free Concentrated Oil Formula',
+                    content: product.isCostlyAttar
+                      ? 'Rare, thick aged agarwood oil cherished for its sweet, resinous woody warmth and remarkable skin adherence — 100% alcohol-free and packaged in heirloom crystal glass.'
+                      : 'Zero alcohol formulation made purely from fine concentrated fragrance oils in crystal roll-on / dip bottles (3 ML, 6 ML, and 12 ML) gentle on skin and ideal for prayer or daily wear.',
+                  },
+                  {
+                    id: 'application',
+                    title: 'How to Apply Pure Attar Oil',
+                    content:
+                      'Apply a small drop gently to clean pulse points: wrists, behind the ears, neck, or clothing edge. Warm body heat gradually releases the oil over 12+ hours without evaporation sting.',
+                  },
+                  {
+                    id: 'shipping',
+                    title: 'Fast Dispatch & Safe Transit Guarantee',
+                    content:
+                      'Each crystal attar bottle is carefully cushioned in leak-safe protective packaging for fast tracked shipping across India.',
+                  },
+                ]
                 : product.isBakhoorItem
-                ? [
+                  ? [
                     {
                       id: 'craftsmanship',
                       title: product.isBurner ? 'Artisanal Craft & Care' : 'Authentic Agarwood & Bakhoor Blend',
@@ -487,7 +487,7 @@ export default function ProductDetail({
                         'Each jar and mabkhara is carefully cushioned in protective packaging for safe shipping across India within 24 hours.',
                     },
                   ]
-                : [
+                  : [
                     {
                       id: 'craftsmanship',
                       title: '35% Oil Concentration & Maceration',

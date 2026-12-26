@@ -120,7 +120,7 @@ export default function Header({
                 onClick={(e) => handleNavClick(e, '#')}
               >
                 <span className="kaira-logo-title">KAIRA</span>
-                <span className="kaira-logo-subtitle">PARFUMS</span>
+                <span className="kaira-logo-subtitle">PERFUMES</span>
               </a>
             </div>
 

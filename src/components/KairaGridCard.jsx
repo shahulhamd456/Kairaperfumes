@@ -90,12 +90,12 @@ export default function KairaGridCard({
             {(product.isAttar
               ? 'ATTAR OIL'
               : product.isBurner
-              ? 'BURNER'
-              : product.isBakhoorItem
-              ? 'BAKHOOR'
-              : product.isSignatureExclusive
-              ? 'SIGNATURE'
-              : product.category
+                ? 'BURNER'
+                : product.isBakhoorItem
+                  ? 'BAKHOOR'
+                  : product.isSignatureExclusive
+                    ? 'SIGNATURE'
+                    : product.category
             ).toUpperCase()}
           </span>
         </div>
