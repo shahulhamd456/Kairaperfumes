@@ -89,8 +89,8 @@ export default function ProductDetail({
             </div>
           </div>
 
-          {/* Clickable Bottle Gallery Switcher (Standard Perfumes: 30/50ml + 10ml; Regular Attars: 3ml/6ml/12ml) */}
-          {product.isAttar && !product.isCostlyAttar && (
+          {/* Clickable Bottle Gallery Switcher (Standard Perfumes: 30/50ml + 10ml; Attars: 3ml/6ml/12ml) */}
+          {product.isAttar && (
             <div className="detail-gallery-thumbs justify-content-center mt-2">
               {getProductAvailableSizes(product).map((sz) => {
                 const szInfo = getProductSizeInfo(product, sz);
